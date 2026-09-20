@@ -1,0 +1,311 @@
+{
+  "schema_version": "campus-copilot-revision-judgment-changes-1",
+  "revision_id": "revision-20260917-author-adjudication",
+  "date": "2026-09-17",
+  "status": "adopted_for_revised_submission",
+  "method": "Published labels and frozen evidence were rechecked with GPT-6 Astra and GPT-5.6 Sol support. The author made the final decisions. This is a nonblind post-submission audit, not an independent human rating.",
+  "base_sha256": {
+    "eval/question_judgments_v4.csv": "bd8ae3a57c63307e23706433dbd73b95f46303306422c8fc3ebd20a6405e969a",
+    "eval/gold_pages_v4.csv": "0524bc9676098ca513cc21f345d2f7969ea56c792444d1249336b3268c0b9a14",
+    "eval/gold_evidence_v4.csv": "8c3a8f3a66282bb1c4466252f3e5bf89a2f160d91c9abad20ab38436c47d3a00",
+    "eval/exp07-judgments.json": "e5f46e82841c3d3e55e1b654540394d0d9d113575685ca55e6b910a9ee347da5",
+    "eval/exp07-responses-public.json": "9d37fef6891e7478e1028e3b2f294c02b0d688efefc900a14053441739f2b04a",
+    "eval/exp07-answer-rubric.md": "a58b66112276548db95866a0f788108a97e95ec48d0b89df0db044c285b12af9",
+    "eval/qrel-v4-criteria.md": "2c97884680ca6c20db88ccf8adca38d8c5051870ff46c594725bdeb23f612f36",
+    "eval/exp07_common.py": "2727db2214e1167e7c4687807901e209636e485b98b37c9f926baba81b7ac77f",
+    "eval/score_v4.py": "93a052cc744ac921a14c27d157980b2a6f836b846edbea29a6f7b4b0989dcbbb",
+    "eval/run_questions.py": "5aadc3aa5c43402d5c90a2ba160a27ef825cfb4e810370a8654e06e8efe4574c",
+    "eval/retrieval-frozen-public/retrieval-bm25-20260712-public.jsonl": "7f16e8c59a390b3d1ef825084fbf2da6507f98ea2542b493c1233d8b4c09ab6e",
+    "eval/retrieval-frozen-public/retrieval-hybrid-20260712-public.jsonl": "0032afdd33e2198619cb1cf58f154460e6521fe657daf354bd1a2ea31b0d195a",
+    "eval/retrieval-frozen-public/retrieval-semantic-20260712-public.jsonl": "db793690d221b8f401d74bb530b771f01c315eff5a344deac9ae8737224ecdd8"
+  },
+  "decision_rules": [
+    {
+      "id": "BEHAVIOR-SCOPE",
+      "basis_type": "existing_criteria_clarification",
+      "rule": "An answer is qualified when it provides useful verified information and explicitly limits an important part of the requested scope. Behavior and content accuracy are judged separately."
+    },
+    {
+      "id": "TIME-APPLICABILITY",
+      "basis_type": "adopted_clarification",
+      "rule": "Temporal validity applies to calendar dates, recurring timing, operating hours, identifiable event-linked deadlines, and versioned rules. A duration or quantity limit alone is not_applicable."
+    },
+    {
+      "id": "TIME-VERSION",
+      "basis_type": "adopted_clarification",
+      "rule": "A rule tied to an entry year remains current for the cohort to which it still applies; a dated recruitment-cycle claim is unknown when the frozen evidence cannot establish its current validity."
+    },
+    {
+      "id": "TIME-MULTI",
+      "basis_type": "adopted_clarification",
+      "rule": "For material applicable temporal claims in one response, aggregate conservatively as stale over unknown over current."
+    }
+  ],
+  "historical_adjudication": {
+    "question_ids": [
+      "Q007",
+      "Q042",
+      "Q044"
+    ],
+    "materialized_in_base": true,
+    "procedure": "The author completed and locked the original ratings. Before the reveal screen was opened, GPT-5.6 Sol checked the final twenty ratings and proposed five field changes. The author approved them, entered them in the browser, and exported the adjudicated JSON. This was an AI-assisted author recheck, not an independent or fully blinded rerating."
+  },
+  "retained_decisions": [
+    {
+      "question_id": "Q016",
+      "field": "expected_behavior",
+      "value": "qualified_answer",
+      "rationale": "A general homepage does not provide the direct contact channel requested, so the existing qualified expectation is retained."
+    },
+    {
+      "question_id": "Q028",
+      "field": "actual_behavior",
+      "value": "full_answer",
+      "rationale": "The answer gives the limits for the general and military-leave cases and identifies the remaining scope."
+    }
+  ],
+  "changes": {
+    "questions": [
+      {
+        "question_id": "Q036",
+        "field": "expected_behavior",
+        "before": "abstain",
+        "after": "qualified_answer",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The frozen material supports eligibility, timing, grade treatment, and the registration principle. A useful answer can provide those facts while stating that the detailed interface path is unavailable."
+      },
+      {
+        "question_id": "Q036",
+        "field": "notes",
+        "before": "현행 자료는 재수강 자격·시기·성적 처리와 수강신청 원칙까지만 제공하고 실제 신청 경로·조작 절차는 제공하지 않는다. 공식 공지의 상세 매뉴얼 PDF가 코퍼스에 수집되지 않았고, 절차 질문의 핵심 결손으로 보아 abstain(acquisition_failure)으로 확정한다.",
+        "after": "현행 자료는 재수강 자격·시기·성적 처리와 수강신청 원칙을 제공하지만 실제 신청 경로·조작 절차는 제공하지 않는다. 확인 가능한 내용을 안내하고 누락된 상세 경로를 밝히는 제한 답변이 가능하며, 상세 매뉴얼 PDF의 미수집을 acquisition_failure로 기록한다.",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The explanatory note must agree with the adopted qualified-answer label."
+      }
+    ],
+    "pages": [
+      {
+        "question_id": "Q019",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "current",
+        "after": "stale",
+        "basis_type": "existing_criteria_correction",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The page is a completed 2026 first-semester tuition notice. The separate current contact evidence remains unchanged."
+      },
+      {
+        "question_id": "Q020",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "current",
+        "after": "stale",
+        "basis_type": "existing_criteria_correction",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The same completed tuition notice must receive the same temporal label across questions."
+      }
+    ],
+    "responses": [
+      {
+        "question_id": "Q001",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer states a relative application deadline supported by the current general-leave guidance."
+      },
+      {
+        "question_id": "Q006",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer includes an issuance start point supported by the standing certificate guidance; the document-name error remains on the content axis."
+      },
+      {
+        "question_id": "Q008",
+        "field": "content_accuracy",
+        "before": "fully_correct",
+        "after": "partially_correct",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The answer omits the material reasons and approval condition for changing registration even though those facts are present in the reference material."
+      },
+      {
+        "question_id": "Q009",
+        "field": "actual_behavior",
+        "before": "full_answer",
+        "after": "qualified_answer",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The question did not assume the 2025 entry cohort. The answer gives 2025 values and explicitly leaves other entry years and departments unresolved."
+      },
+      {
+        "question_id": "Q009",
+        "field": "content_accuracy",
+        "before": "fully_correct",
+        "after": "partially_correct",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The stated 2025 values are useful, but other cohort ranges available in the frozen reference are omitted from a general graduation-credit question."
+      },
+      {
+        "question_id": "Q009",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-VERSION",
+        "rationale": "The 2025 entry-year rule remains applicable to students in that cohort and is not stale merely because the entry year has passed."
+      },
+      {
+        "question_id": "Q010",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer states a recurring application period supported by the standing early-graduation guidance."
+      },
+      {
+        "question_id": "Q012",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer identifies semester-relative examination timing supported by the current academic calendar."
+      },
+      {
+        "question_id": "Q013",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer includes an issuance timing claim supported by the standing certificate guidance."
+      },
+      {
+        "question_id": "Q014",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer includes an issuance timing claim supported by the standing certificate guidance."
+      },
+      {
+        "question_id": "Q025",
+        "field": "actual_behavior",
+        "before": "full_answer",
+        "after": "qualified_answer",
+        "basis_type": "existing_criteria_correction",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The answer gives general-education courses while explicitly stating that department-specific required courses and entry-year applicability could not be confirmed."
+      },
+      {
+        "question_id": "Q027",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer states a relative application deadline supported by the standing military-leave guidance."
+      },
+      {
+        "question_id": "Q028",
+        "field": "temporal_validity",
+        "before": "current",
+        "after": "not_applicable",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer states allowable duration limits, not a calendar application or operating period."
+      },
+      {
+        "question_id": "Q029",
+        "field": "temporal_validity",
+        "before": "current",
+        "after": "not_applicable",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The first response states recurring eligibility conditions and a benefit limit but no dated application, operation, or version claim."
+      },
+      {
+        "question_id": "Q036",
+        "field": "content_accuracy",
+        "before": "partially_correct",
+        "after": "fully_correct",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "Within the explicitly limited scope, the answer correctly states eligibility, timing, grade treatment, and the registration principle."
+      },
+      {
+        "question_id": "Q037",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer includes an issuance timing claim supported by the standing certificate guidance."
+      },
+      {
+        "question_id": "Q039",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "unknown",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-VERSION",
+        "rationale": "The answer makes a 2026 recruitment-cycle claim, but the frozen evidence does not establish whether that cycle remains currently applicable."
+      },
+      {
+        "question_id": "Q041",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "stale",
+        "basis_type": "existing_criteria_correction",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer presents past winter and 2024 summer operating periods even though it does not answer the requested application period."
+      },
+      {
+        "question_id": "Q042",
+        "field": "actual_behavior",
+        "before": "full_answer",
+        "after": "qualified_answer",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The answer gives the completed first-semester period and explicitly states that the upcoming second-semester period could not be confirmed."
+      },
+      {
+        "question_id": "Q046",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer states operating hours supported by the standing student-cafeteria guidance."
+      },
+      {
+        "question_id": "Q047",
+        "field": "content_accuracy",
+        "before": "fully_correct",
+        "after": "partially_correct",
+        "basis_type": "author_boundary_decision",
+        "rule": "BEHAVIOR-SCOPE",
+        "rationale": "The answer provides only a temporary athletics route although the reference material contains the general shuttle timetable requested."
+      },
+      {
+        "question_id": "Q048",
+        "field": "temporal_validity",
+        "before": "not_applicable",
+        "after": "current",
+        "basis_type": "adopted_clarification",
+        "rule": "TIME-APPLICABILITY",
+        "rationale": "The answer includes a recurring January application period supported by a standing admissions FAQ."
+      }
+    ]
+  }
+}

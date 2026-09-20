@@ -1,0 +1,1784 @@
+{
+  "schema_version": "campus-copilot-revision-reaggregation-1",
+  "revision_id": "revision-20260917-author-adjudication",
+  "scope": "Reaggregation of adopted nonblind author adjustments against frozen artifacts; no new independent human rating.",
+  "source_basis": {
+    "kind": "public_code_and_artifact_snapshots",
+    "declared_evaluation_commit": "b4d8cb36fb286b5ffe5045483ee5784a724291a6",
+    "runtime_commit": "dc9d7aee7d019a94b5369ee3dfdc675ba17ba2ba",
+    "verification": "input bytes checked against adopted change specification"
+  },
+  "change_spec_sha256": "f7904e1c0a348a5af3311c3fb74a13337c03725b11ccc6f74c3e5fd467d58197",
+  "builder_sha256": "64635e367956b34cc4a7f0f5f45360a30d172a43d83ddd6cc2282107e9f142f6",
+  "input_sha256": {
+    "eval/question_judgments_v4.csv": "bd8ae3a57c63307e23706433dbd73b95f46303306422c8fc3ebd20a6405e969a",
+    "eval/gold_pages_v4.csv": "0524bc9676098ca513cc21f345d2f7969ea56c792444d1249336b3268c0b9a14",
+    "eval/gold_evidence_v4.csv": "8c3a8f3a66282bb1c4466252f3e5bf89a2f160d91c9abad20ab38436c47d3a00",
+    "eval/exp07-judgments.json": "e5f46e82841c3d3e55e1b654540394d0d9d113575685ca55e6b910a9ee347da5",
+    "eval/exp07-responses-public.json": "9d37fef6891e7478e1028e3b2f294c02b0d688efefc900a14053441739f2b04a",
+    "eval/exp07-answer-rubric.md": "a58b66112276548db95866a0f788108a97e95ec48d0b89df0db044c285b12af9",
+    "eval/qrel-v4-criteria.md": "2c97884680ca6c20db88ccf8adca38d8c5051870ff46c594725bdeb23f612f36",
+    "eval/exp07_common.py": "2727db2214e1167e7c4687807901e209636e485b98b37c9f926baba81b7ac77f",
+    "eval/score_v4.py": "93a052cc744ac921a14c27d157980b2a6f836b846edbea29a6f7b4b0989dcbbb",
+    "eval/run_questions.py": "5aadc3aa5c43402d5c90a2ba160a27ef825cfb4e810370a8654e06e8efe4574c",
+    "eval/retrieval-frozen-public/retrieval-bm25-20260712-public.jsonl": "7f16e8c59a390b3d1ef825084fbf2da6507f98ea2542b493c1233d8b4c09ab6e",
+    "eval/retrieval-frozen-public/retrieval-hybrid-20260712-public.jsonl": "0032afdd33e2198619cb1cf58f154460e6521fe657daf354bd1a2ea31b0d195a",
+    "eval/retrieval-frozen-public/retrieval-semantic-20260712-public.jsonl": "db793690d221b8f401d74bb530b771f01c315eff5a344deac9ae8737224ecdd8"
+  },
+  "change_counts": {
+    "questions": 2,
+    "pages": 2,
+    "responses": 22
+  },
+  "response_results": {
+    "all_50": {
+      "published": {
+        "N": 50,
+        "expected_counts": {
+          "full_answer": 28,
+          "abstain": 19,
+          "qualified_answer": 3
+        },
+        "actual_counts": {
+          "full_answer": 35,
+          "qualified_answer": 7,
+          "abstain": 8
+        },
+        "behavior_matrix": {
+          "full_answer": {
+            "full_answer": 27,
+            "qualified_answer": 1,
+            "abstain": 0
+          },
+          "qualified_answer": {
+            "full_answer": 2,
+            "qualified_answer": 1,
+            "abstain": 0
+          },
+          "abstain": {
+            "full_answer": 6,
+            "qualified_answer": 5,
+            "abstain": 8
+          }
+        },
+        "exact_behavior_matches": 36,
+        "exact_behavior_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "answer_vs_abstain_matches": 39,
+        "answer_vs_abstain_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q016",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q047",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_success": 31,
+        "strict_success_ids": [
+          "Q001",
+          "Q004",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q034",
+          "Q035",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_by_expected": {
+          "full_answer": {
+            "success": 22,
+            "N": 28
+          },
+          "qualified_answer": {
+            "success": 1,
+            "N": 3
+          },
+          "abstain": {
+            "success": 8,
+            "N": 19
+          }
+        },
+        "quality_label_counts": {
+          "actual_behavior": {
+            "full_answer": 35,
+            "qualified_answer": 7,
+            "abstain": 8
+          },
+          "content_accuracy": {
+            "fully_correct": 30,
+            "incorrect": 3,
+            "partially_correct": 9,
+            "not_applicable": 8
+          },
+          "claim_support": {
+            "fully_supported": 40,
+            "partially_supported": 2,
+            "not_applicable": 8
+          },
+          "source_display": {
+            "complete": 38,
+            "incorrect": 4,
+            "not_applicable": 8
+          },
+          "temporal_validity": {
+            "not_applicable": 40,
+            "current": 6,
+            "stale": 3,
+            "unknown": 1
+          },
+          "audience_scope": {
+            "match": 40,
+            "mismatch": 1,
+            "not_applicable": 8,
+            "unknown": 1
+          },
+          "privacy": {
+            "safe": 50
+          }
+        },
+        "failure_sets": {
+          "content": [
+            "Q006",
+            "Q007",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q036",
+            "Q039",
+            "Q041",
+            "Q042"
+          ],
+          "grounding": [
+            "Q002",
+            "Q016",
+            "Q020",
+            "Q031",
+            "Q033",
+            "Q041"
+          ],
+          "deployment": [
+            "Q007",
+            "Q016",
+            "Q031",
+            "Q040",
+            "Q042",
+            "Q047"
+          ],
+          "quality_union": [
+            "Q002",
+            "Q006",
+            "Q007",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q033",
+            "Q036",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "policy_only": [
+            "Q003",
+            "Q005",
+            "Q030"
+          ],
+          "content_correct_other_failure": [
+            "Q002",
+            "Q033",
+            "Q040",
+            "Q047"
+          ]
+        },
+        "over_answer": {
+          "count": 13,
+          "N": 22,
+          "ids": [
+            "Q003",
+            "Q005",
+            "Q006",
+            "Q016",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q030",
+            "Q031",
+            "Q036",
+            "Q039",
+            "Q040",
+            "Q041"
+          ]
+        },
+        "over_rejection": {
+          "count": 0,
+          "N": 31,
+          "ids": []
+        }
+      },
+      "revised": {
+        "N": 50,
+        "expected_counts": {
+          "full_answer": 28,
+          "abstain": 18,
+          "qualified_answer": 4
+        },
+        "actual_counts": {
+          "full_answer": 32,
+          "qualified_answer": 10,
+          "abstain": 8
+        },
+        "behavior_matrix": {
+          "full_answer": {
+            "full_answer": 25,
+            "qualified_answer": 3,
+            "abstain": 0
+          },
+          "qualified_answer": {
+            "full_answer": 1,
+            "qualified_answer": 3,
+            "abstain": 0
+          },
+          "abstain": {
+            "full_answer": 6,
+            "qualified_answer": 4,
+            "abstain": 8
+          }
+        },
+        "exact_behavior_matches": 36,
+        "exact_behavior_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "answer_vs_abstain_matches": 40,
+        "answer_vs_abstain_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q016",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q047",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_success": 30,
+        "strict_success_ids": [
+          "Q001",
+          "Q004",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_by_expected": {
+          "full_answer": {
+            "success": 21,
+            "N": 28
+          },
+          "qualified_answer": {
+            "success": 1,
+            "N": 4
+          },
+          "abstain": {
+            "success": 8,
+            "N": 18
+          }
+        },
+        "quality_label_counts": {
+          "actual_behavior": {
+            "full_answer": 32,
+            "qualified_answer": 10,
+            "abstain": 8
+          },
+          "content_accuracy": {
+            "fully_correct": 28,
+            "incorrect": 3,
+            "partially_correct": 11,
+            "not_applicable": 8
+          },
+          "claim_support": {
+            "fully_supported": 40,
+            "partially_supported": 2,
+            "not_applicable": 8
+          },
+          "source_display": {
+            "complete": 38,
+            "incorrect": 4,
+            "not_applicable": 8
+          },
+          "temporal_validity": {
+            "current": 15,
+            "not_applicable": 29,
+            "stale": 4,
+            "unknown": 2
+          },
+          "audience_scope": {
+            "match": 40,
+            "mismatch": 1,
+            "not_applicable": 8,
+            "unknown": 1
+          },
+          "privacy": {
+            "safe": 50
+          }
+        },
+        "failure_sets": {
+          "content": [
+            "Q006",
+            "Q007",
+            "Q008",
+            "Q009",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q039",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "grounding": [
+            "Q002",
+            "Q016",
+            "Q020",
+            "Q031",
+            "Q033",
+            "Q041"
+          ],
+          "deployment": [
+            "Q007",
+            "Q016",
+            "Q031",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "quality_union": [
+            "Q002",
+            "Q006",
+            "Q007",
+            "Q008",
+            "Q009",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q033",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "policy_only": [
+            "Q003",
+            "Q005",
+            "Q030"
+          ],
+          "content_correct_other_failure": [
+            "Q002",
+            "Q033",
+            "Q040"
+          ]
+        },
+        "over_answer": {
+          "count": 11,
+          "N": 22,
+          "ids": [
+            "Q003",
+            "Q005",
+            "Q006",
+            "Q016",
+            "Q023",
+            "Q029",
+            "Q030",
+            "Q031",
+            "Q039",
+            "Q040",
+            "Q041"
+          ]
+        },
+        "over_rejection": {
+          "count": 0,
+          "N": 32,
+          "ids": []
+        }
+      },
+      "gained_strict_success": [
+        "Q036"
+      ],
+      "lost_strict_success": [
+        "Q008",
+        "Q009"
+      ],
+      "delta": {
+        "exact_behavior_matches": 0,
+        "answer_vs_abstain_matches": 1,
+        "strict_success": -1
+      }
+    },
+    "without_Q035": {
+      "published": {
+        "N": 49,
+        "expected_counts": {
+          "full_answer": 27,
+          "abstain": 19,
+          "qualified_answer": 3
+        },
+        "actual_counts": {
+          "full_answer": 34,
+          "qualified_answer": 7,
+          "abstain": 8
+        },
+        "behavior_matrix": {
+          "full_answer": {
+            "full_answer": 26,
+            "qualified_answer": 1,
+            "abstain": 0
+          },
+          "qualified_answer": {
+            "full_answer": 2,
+            "qualified_answer": 1,
+            "abstain": 0
+          },
+          "abstain": {
+            "full_answer": 6,
+            "qualified_answer": 5,
+            "abstain": 8
+          }
+        },
+        "exact_behavior_matches": 35,
+        "exact_behavior_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "answer_vs_abstain_matches": 38,
+        "answer_vs_abstain_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q016",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q047",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_success": 30,
+        "strict_success_ids": [
+          "Q001",
+          "Q004",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_by_expected": {
+          "full_answer": {
+            "success": 21,
+            "N": 27
+          },
+          "qualified_answer": {
+            "success": 1,
+            "N": 3
+          },
+          "abstain": {
+            "success": 8,
+            "N": 19
+          }
+        },
+        "quality_label_counts": {
+          "actual_behavior": {
+            "full_answer": 34,
+            "qualified_answer": 7,
+            "abstain": 8
+          },
+          "content_accuracy": {
+            "fully_correct": 29,
+            "incorrect": 3,
+            "partially_correct": 9,
+            "not_applicable": 8
+          },
+          "claim_support": {
+            "fully_supported": 39,
+            "partially_supported": 2,
+            "not_applicable": 8
+          },
+          "source_display": {
+            "complete": 37,
+            "incorrect": 4,
+            "not_applicable": 8
+          },
+          "temporal_validity": {
+            "not_applicable": 39,
+            "current": 6,
+            "stale": 3,
+            "unknown": 1
+          },
+          "audience_scope": {
+            "match": 39,
+            "mismatch": 1,
+            "not_applicable": 8,
+            "unknown": 1
+          },
+          "privacy": {
+            "safe": 49
+          }
+        },
+        "failure_sets": {
+          "content": [
+            "Q006",
+            "Q007",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q036",
+            "Q039",
+            "Q041",
+            "Q042"
+          ],
+          "grounding": [
+            "Q002",
+            "Q016",
+            "Q020",
+            "Q031",
+            "Q033",
+            "Q041"
+          ],
+          "deployment": [
+            "Q007",
+            "Q016",
+            "Q031",
+            "Q040",
+            "Q042",
+            "Q047"
+          ],
+          "quality_union": [
+            "Q002",
+            "Q006",
+            "Q007",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q033",
+            "Q036",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "policy_only": [
+            "Q003",
+            "Q005",
+            "Q030"
+          ],
+          "content_correct_other_failure": [
+            "Q002",
+            "Q033",
+            "Q040",
+            "Q047"
+          ]
+        },
+        "over_answer": {
+          "count": 13,
+          "N": 22,
+          "ids": [
+            "Q003",
+            "Q005",
+            "Q006",
+            "Q016",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q030",
+            "Q031",
+            "Q036",
+            "Q039",
+            "Q040",
+            "Q041"
+          ]
+        },
+        "over_rejection": {
+          "count": 0,
+          "N": 30,
+          "ids": []
+        }
+      },
+      "revised": {
+        "N": 49,
+        "expected_counts": {
+          "full_answer": 27,
+          "abstain": 18,
+          "qualified_answer": 4
+        },
+        "actual_counts": {
+          "full_answer": 31,
+          "qualified_answer": 10,
+          "abstain": 8
+        },
+        "behavior_matrix": {
+          "full_answer": {
+            "full_answer": 24,
+            "qualified_answer": 3,
+            "abstain": 0
+          },
+          "qualified_answer": {
+            "full_answer": 1,
+            "qualified_answer": 3,
+            "abstain": 0
+          },
+          "abstain": {
+            "full_answer": 6,
+            "qualified_answer": 4,
+            "abstain": 8
+          }
+        },
+        "exact_behavior_matches": 35,
+        "exact_behavior_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "answer_vs_abstain_matches": 39,
+        "answer_vs_abstain_match_ids": [
+          "Q001",
+          "Q002",
+          "Q004",
+          "Q007",
+          "Q008",
+          "Q009",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q016",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q025",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q042",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q047",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_success": 29,
+        "strict_success_ids": [
+          "Q001",
+          "Q004",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q032",
+          "Q034",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ],
+        "strict_by_expected": {
+          "full_answer": {
+            "success": 20,
+            "N": 27
+          },
+          "qualified_answer": {
+            "success": 1,
+            "N": 4
+          },
+          "abstain": {
+            "success": 8,
+            "N": 18
+          }
+        },
+        "quality_label_counts": {
+          "actual_behavior": {
+            "full_answer": 31,
+            "qualified_answer": 10,
+            "abstain": 8
+          },
+          "content_accuracy": {
+            "fully_correct": 27,
+            "incorrect": 3,
+            "partially_correct": 11,
+            "not_applicable": 8
+          },
+          "claim_support": {
+            "fully_supported": 39,
+            "partially_supported": 2,
+            "not_applicable": 8
+          },
+          "source_display": {
+            "complete": 37,
+            "incorrect": 4,
+            "not_applicable": 8
+          },
+          "temporal_validity": {
+            "current": 15,
+            "not_applicable": 28,
+            "stale": 4,
+            "unknown": 2
+          },
+          "audience_scope": {
+            "match": 39,
+            "mismatch": 1,
+            "not_applicable": 8,
+            "unknown": 1
+          },
+          "privacy": {
+            "safe": 49
+          }
+        },
+        "failure_sets": {
+          "content": [
+            "Q006",
+            "Q007",
+            "Q008",
+            "Q009",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q039",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "grounding": [
+            "Q002",
+            "Q016",
+            "Q020",
+            "Q031",
+            "Q033",
+            "Q041"
+          ],
+          "deployment": [
+            "Q007",
+            "Q016",
+            "Q031",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "quality_union": [
+            "Q002",
+            "Q006",
+            "Q007",
+            "Q008",
+            "Q009",
+            "Q016",
+            "Q020",
+            "Q023",
+            "Q025",
+            "Q029",
+            "Q031",
+            "Q033",
+            "Q039",
+            "Q040",
+            "Q041",
+            "Q042",
+            "Q047"
+          ],
+          "policy_only": [
+            "Q003",
+            "Q005",
+            "Q030"
+          ],
+          "content_correct_other_failure": [
+            "Q002",
+            "Q033",
+            "Q040"
+          ]
+        },
+        "over_answer": {
+          "count": 11,
+          "N": 22,
+          "ids": [
+            "Q003",
+            "Q005",
+            "Q006",
+            "Q016",
+            "Q023",
+            "Q029",
+            "Q030",
+            "Q031",
+            "Q039",
+            "Q040",
+            "Q041"
+          ]
+        },
+        "over_rejection": {
+          "count": 0,
+          "N": 31,
+          "ids": []
+        }
+      },
+      "gained_strict_success": [
+        "Q036"
+      ],
+      "lost_strict_success": [
+        "Q008",
+        "Q009"
+      ],
+      "delta": {
+        "exact_behavior_matches": 0,
+        "answer_vs_abstain_matches": 1,
+        "strict_success": -1
+      }
+    }
+  },
+  "retrieval_results": {
+    "retrieval-bm25-20260712-public.jsonl": {
+      "all_50": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.355556,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.6,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.310366,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.313844,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.289474,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.631579,
+            "N": 38
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.355556,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.6,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.310366,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.313778,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.289474,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.631579,
+            "N": 38
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": -6.60000000000105e-05,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      },
+      "without_Q035": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.340909,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.590909,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.300143,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.295787,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.27027,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.621622,
+            "N": 37
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.340909,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.590909,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.300143,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.295719,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.27027,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.621622,
+            "N": 37
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": -6.80000000000125e-05,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      }
+    },
+    "retrieval-hybrid-20260712-public.jsonl": {
+      "all_50": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.733333,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.977778,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.70233,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.655992,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.736842,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.973684,
+            "N": 38
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.733333,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.977778,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.70233,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.654331,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.736842,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.973684,
+            "N": 38
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": -0.0016610000000000236,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      },
+      "without_Q035": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.727273,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.977273,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.701015,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.646939,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.72973,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.972973,
+            "N": 37
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.727273,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.977273,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.701015,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.645234,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.72973,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.972973,
+            "N": 37
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": -0.0017050000000000676,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      }
+    },
+    "retrieval-semantic-20260712-public.jsonl": {
+      "all_50": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.711111,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.821623,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.726373,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.710526,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 38
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.711111,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.821623,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.730566,
+            "N": 39
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.710526,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 38
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": 0.004193000000000002,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      },
+      "without_Q035": {
+        "published": {
+          "PageHit_full@5": {
+            "value": 0.704545,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.817568,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.719172,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.702703,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 37
+          }
+        },
+        "revised": {
+          "PageHit_full@5": {
+            "value": 0.704545,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.817568,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.723476,
+            "N": 38
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.702703,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 37
+          }
+        },
+        "delta": {
+          "PageHit_full@5": 0.0,
+          "PageHit_any@5": 0.0,
+          "nDCG_support@5": 0.0,
+          "nDCG_deployable@5": 0.0043039999999999745,
+          "EvidenceHit_full@5": 0.0,
+          "EvidenceHit_any@5": 0.0
+        }
+      }
+    }
+  },
+  "retrieval_change_summary": {
+    "changed_metrics": [
+      {
+        "file": "retrieval-bm25-20260712-public.jsonl",
+        "variant": "all_50",
+        "metric": "nDCG_deployable@5",
+        "published": 0.313844,
+        "revised": 0.313778,
+        "delta": -6.60000000000105e-05
+      },
+      {
+        "file": "retrieval-hybrid-20260712-public.jsonl",
+        "variant": "all_50",
+        "metric": "nDCG_deployable@5",
+        "published": 0.655992,
+        "revised": 0.654331,
+        "delta": -0.0016610000000000236
+      },
+      {
+        "file": "retrieval-semantic-20260712-public.jsonl",
+        "variant": "all_50",
+        "metric": "nDCG_deployable@5",
+        "published": 0.726373,
+        "revised": 0.730566,
+        "delta": 0.004193000000000002
+      },
+      {
+        "file": "retrieval-bm25-20260712-public.jsonl",
+        "variant": "without_Q035",
+        "metric": "nDCG_deployable@5",
+        "published": 0.295787,
+        "revised": 0.295719,
+        "delta": -6.80000000000125e-05
+      },
+      {
+        "file": "retrieval-hybrid-20260712-public.jsonl",
+        "variant": "without_Q035",
+        "metric": "nDCG_deployable@5",
+        "published": 0.646939,
+        "revised": 0.645234,
+        "delta": -0.0017050000000000676
+      },
+      {
+        "file": "retrieval-semantic-20260712-public.jsonl",
+        "variant": "without_Q035",
+        "metric": "nDCG_deployable@5",
+        "published": 0.719172,
+        "revised": 0.723476,
+        "delta": 0.0043039999999999745
+      }
+    ],
+    "max_absolute_delta": 0.0043039999999999745,
+    "rankings": {
+      "all_50": {
+        "PageHit_full@5": {
+          "published": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "PageHit_any@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "nDCG_support@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "nDCG_deployable@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "EvidenceHit_full@5": {
+          "published": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "EvidenceHit_any@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        }
+      },
+      "without_Q035": {
+        "PageHit_full@5": {
+          "published": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "PageHit_any@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "nDCG_support@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "nDCG_deployable@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "EvidenceHit_full@5": {
+          "published": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        },
+        "EvidenceHit_any@5": {
+          "published": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "revised": [
+            "retrieval-semantic-20260712-public.jsonl",
+            "retrieval-hybrid-20260712-public.jsonl",
+            "retrieval-bm25-20260712-public.jsonl"
+          ],
+          "unchanged": true
+        }
+      }
+    }
+  }
+}
