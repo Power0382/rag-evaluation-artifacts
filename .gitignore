@@ -1,0 +1,14 @@
+.env
+.data/
+.cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+coverage/
+htmlcov/
+dist/
+build/
+node_modules/
