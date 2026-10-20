@@ -1,19 +1,68 @@
 #!/usr/bin/env python3
 """Offline deterministic reaggregation verification; Python 3.11+ standard library.
 
-This verifies source bytes, adopted-label regeneration, independent aggregation,
-synthetic implementation boundaries, and sensitivity. It is NOT independent
-human judgment validation and does not regenerate retrieval or model responses.
+This verifies source bytes, adopted-label regeneration, independent aggregation and
+synthetic implementation boundaries for the September revision and for the October
+revision built on it, plus retrieval sensitivity for the September revision. It is NOT
+independent human judgment validation and does not regenerate retrieval or model responses.
 """
 from __future__ import annotations
 import copy,csv,hashlib,json,math,subprocess,sys,tempfile,shutil
 from pathlib import Path
 from typing import Any
 HERE=Path(__file__).resolve().parent
+D11=HERE/'d11'
 
 def read_json(p:Path)->Any:return json.loads(p.read_text(encoding='utf-8-sig'))
 def read_csv(p:Path)->list[dict[str,str]]:
     with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+def verify_d11()->dict[str,Any]:
+    subprocess.run([sys.executable,'-I','-B',str(D11/'build-d11.py')],check=True)
+    names=['question_judgments_v4-d11.csv','gold_pages_v4-d11.csv']
+    equal={n:(D11/'canonical'/n).read_bytes()==(D11/'recomputed'/n).read_bytes() for n in names}
+    assert all(equal.values()),equal
+    rebuilt=read_json(D11/'recomputed/reaggregation.json');original=read_json(D11/'canonical/reaggregation.json')
+    keys=['revision_id','page_change_counts','question_changes','response_results','retrieval_results','temporal_policy_bound','retrieval_change_summary']
+    equality={k:rebuilt[k]==original[k] for k in keys}
+    assert all(equality.values()),equality
+    with tempfile.TemporaryDirectory(prefix='campus-copilot-d11-') as d:
+        # D11 changes question and page labels only; chunk and response judgments stay September's.
+        root=Path(d)/'snapshot';shutil.copytree(HERE/'source',root)
+        for n in names:shutil.copy2(D11/'recomputed'/n,root/'eval'/n.replace('-d11',''))
+        for n in ['gold_evidence_v4-revised.csv','exp07-judgments-revised.json']:shutil.copy2(HERE/'recomputed'/n,root/'eval'/n.replace('-revised',''))
+        audit_path=Path(d)/'audit.json'
+        subprocess.run([sys.executable,'-I','-B',str(HERE/'audit-revised.py'),'--repo',str(root),'--output',str(audit_path),
+                        '--expected-strict','32','31','--expected-deployable','41'],check=True)
+        audit=read_json(audit_path)
+        first=Path(d)/'first'
+        subprocess.run([sys.executable,'-I','-B',str(D11/'build-d11.py'),'--spec',str(D11/'first-application/d11-temporal-unit-changes-first.json'),
+                        '--output-dir',str(first)],check=True)
+        first_result=read_json(first/'reaggregation.json');first_pages=read_csv(first/'gold_pages_v4-d11.csv')
+    d11=rebuilt['response_results']['all_50']['d11']
+    assert (audit['exact_behavior_matches'],audit['answer_vs_abstain_matches'])==(38,42)
+    assert audit['strict_success']['all_50']['ids']==d11['strict_success_ids'] and audit['failure_sets']['policy_only']==['Q005']
+    for f,v in rebuilt['retrieval_results'].items():
+        assert audit['retrieval'][f.split('-')[1]]['all_50']==v['all_50']['d11'],f
+    fr=first_result['response_results']
+    first_counts=(fr['all_50']['d11']['strict_success'],fr['without_Q035']['d11']['strict_success'],fr['all_50']['d11']['exact_behavior_matches'],
+                  fr['all_50']['d11']['answer_vs_abstain_matches'],fr['all_50']['d11']['over_answer']['count'],fr['all_50']['d11']['over_answer']['N'])
+    assert first_counts==(33,32,39,43,8,19),first_counts
+    first_deployable={f.split('-')[1]:v['all_50']['d11']['nDCG_deployable@5'] for f,v in first_result['retrieval_results'].items()}
+    assert first_deployable=={'bm25':{'value':0.319314,'N':42},'hybrid':{'value':0.673196,'N':42},'semantic':{'value':0.74536,'N':42}},first_deployable
+    adopted={(x['question_id'],x['canonical_url']):x['temporal_validity'] for x in read_csv(D11/'recomputed/gold_pages_v4-d11.csv')}
+    differing=sorted(k for k,v in {(x['question_id'],x['canonical_url']):x['temporal_validity'] for x in first_pages}.items() if adopted[k]!=v)
+    listed=sorted((x['question_id'],x['canonical_url']) for x in read_csv(D11/'first-application/first-vs-adopted-pages.csv'))
+    assert differing==listed and len(differing)==9,differing
+    summary={'revision_id':rebuilt['revision_id'],'base_revision_id':rebuilt['base_revision_id'],'label_files_byte_identical':equal,
+             'calculations_equal_excluding_provenance':equality,'audit':audit,'temporal_policy_bound':rebuilt['temporal_policy_bound'],
+             'first_application':{'strict_success_all_50':first_counts[0],'strict_success_without_Q035':first_counts[1],'exact_behavior_matches':first_counts[2],
+                                   'answer_vs_abstain_matches':first_counts[3],'over_answer':{'count':first_counts[4],'N':first_counts[5]},
+                                   'nDCG_deployable@5':first_deployable,'pairs_differing_from_adopted':[list(k) for k in differing]},
+             'limits':'The October revision applies a changed temporal judgment rule to the September labels with those labels visible, and the author adopted the result. These checks establish that the published labels, aggregation and first-application record agree; they do not validate the labels or measure inter-rater reliability.'}
+    (HERE.parent/'verification/d11-verification.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    return {'strict':audit['strict_success']['all_50']['success'],'strict_without_Q035':audit['strict_success']['exclude_Q035']['success'],
+            'exact':audit['exact_behavior_matches'],'binary':audit['answer_vs_abstain_matches'],'synthetic_checks':audit['boundary_checks_passed'],
+            'label_byte_checks':len(equal),'first_application_strict':first_counts[0]}
 def main()->None:
     subprocess.run([sys.executable,'-I','-B',str(HERE/'rebuild.py')],check=True)
     names=['question_judgments_v4-revised.csv','gold_pages_v4-revised.csv','gold_evidence_v4-revised.csv','exp07-judgments-revised.json']
@@ -97,6 +146,7 @@ def main()->None:
              'limits':'Same frozen outputs and accepted human labels. Synthetic checks establish implementation behavior, not human-label validity or inter-rater reliability.'}
     target=HERE.parent/'verification/deterministic-verification.json';target.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'verification':'passed','label_byte_checks':len(equal),'synthetic_checks':audit['boundary_checks_passed'],'strict':30,'exact':36,'binary':40,'initial_sensitivity':max_initial,'dedup_sensitivity':max_dup},ensure_ascii=False))
+    print(json.dumps({'d11_verification':'passed',**verify_d11()},ensure_ascii=False))
 if __name__=='__main__':
     try:main()
     except (OSError,ValueError,KeyError,AssertionError,subprocess.CalledProcessError) as e:

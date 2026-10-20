@@ -1,0 +1,912 @@
+{
+  "schema_version": "campus-copilot-revision-judgment-changes-1",
+  "revision_id": "revision-20261019-d11-temporal-claim-unit",
+  "base_revision_id": "revision-20260917-author-adjudication",
+  "date": "2026-10-19",
+  "status": "applied_pending_author_review",
+  "method": "The author adopted TIME-CLAIM-UNIT before its effects were computed. The work agent (Claude Opus 5.5) applied it to every positive question-page pair labeled stale or unknown in the September version and to current positive pairs whose needed claim is temporal, using only the frozen pool chunks. Boundary cases await author review. This is a nonblind rule application, not an independent human rating.",
+  "base_sha256": {
+    "canonical/question_judgments_v4-revised.csv": "e9796ba96ec915c6b1253ec36054beb2aef863b61d026bf421d919adc02da6f5",
+    "canonical/gold_pages_v4-revised.csv": "dd3e33fef9d8cab6e1a00cbfa978316001f2c9ac1989dc23e018f0846635d4b1",
+    "canonical/gold_evidence_v4-revised.csv": "8c3a8f3a66282bb1c4466252f3e5bf89a2f160d91c9abad20ab38436c47d3a00",
+    "canonical/exp07-judgments-revised.json": "88a9e57cf81c0e27dee34af7665a0f316a6cbd107653cbd2aa9defb1e5a4f6e2"
+  },
+  "decision_rules": [
+    {
+      "id": "TIME-CLAIM-UNIT",
+      "basis_type": "adopted_rule_change",
+      "supersedes": "qrel-v4 criteria principle 6 (dominant character of a mixed document) and the September rationale that one notice keeps one temporal label across questions",
+      "rule": "Temporal validity of a question-page pair is judged on the claim the question needs, not on the dominant character of the document. A page from a past round supports a needed claim when the claim is not temporal under TIME-APPLICABILITY, the page does not state that the claim applies only to that round, and no newer material in the pool conflicts with the claim. For a location question the needed claim is the channel or path that publishes the information, not the dated content of one instance. The rule is applied in both directions."
+    }
+  ],
+  "review_scope": {
+    "stale_or_unknown_positive_pairs": 83,
+    "current_temporal_positive_pairs": 9,
+    "page_changes": 50,
+    "page_retained": 33
+  },
+  "retained_decisions": [
+    {
+      "question_id": "Q002",
+      "canonical_url": "https://english.honam.ac.kr/PDS/1/read/7",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the readmission period, which is temporal; the page gives the 2018 period."
+    },
+    {
+      "question_id": "Q002",
+      "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the readmission period; the pool chunk gives only the elapsed January 2026 period."
+    },
+    {
+      "question_id": "Q002",
+      "canonical_url": "https://sw.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the readmission period; the pool chunk gives only the elapsed January 2026 period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://beauty.honam.ac.kr/DepartmentNotice/1/read/237",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://ec.honam.ac.kr/DepartmentNotice/1/read/140",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://graduate.honam.ac.kr/AcademicCalendar",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/816",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://tkd.honam.ac.kr/DepartmentNotice/1/read/287",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://www.honam.ac.kr/BachelorNotice/1/read/5260",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the course registration period; the page gives an elapsed or other-round period."
+    },
+    {
+      "question_id": "Q010",
+      "canonical_url": "https://counsel.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the early graduation application period, which is temporal and elapsed."
+    },
+    {
+      "question_id": "Q010",
+      "canonical_url": "https://sports.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the early graduation application period, which is temporal and elapsed."
+    },
+    {
+      "question_id": "Q010",
+      "canonical_url": "https://sw.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the early graduation application period, which is temporal and elapsed."
+    },
+    {
+      "question_id": "Q011",
+      "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the grade review period, which is temporal and elapsed."
+    },
+    {
+      "question_id": "Q012",
+      "canonical_url": "https://english.honam.ac.kr/DepartmentNotice/1/read/227",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The supporting content is a 2022 exam period fragment, which is temporal."
+    },
+    {
+      "question_id": "Q019",
+      "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the office, and the listed college names conflict with the newer notice and the current directory."
+    },
+    {
+      "question_id": "Q034",
+      "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2368",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the correction deadline; the page gives the elapsed 2025-2 deadline."
+    },
+    {
+      "question_id": "Q035",
+      "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the grade review period, which is temporal and elapsed."
+    },
+    {
+      "question_id": "Q039",
+      "canonical_url": "https://hufdesign.honam.ac.kr/FrequentlyAskedQuestions/1/read/3",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is transfer eligibility, a rule versioned by admission year; the page states the 2020 rule."
+    },
+    {
+      "question_id": "Q039",
+      "canonical_url": "https://inc.honam.ac.kr/AdmissionNotice/1/read/312",
+      "field": "temporal_validity",
+      "value": "unknown",
+      "rationale": "Transfer types are admission rules versioned by year, and the chunk gives no admission year."
+    },
+    {
+      "question_id": "Q039",
+      "canonical_url": "https://nursing.honam.ac.kr/AdmissionNotice/1/read/312",
+      "field": "temporal_validity",
+      "value": "unknown",
+      "rationale": "Transfer types are admission rules versioned by year, and the chunk gives no admission year."
+    },
+    {
+      "question_id": "Q040",
+      "canonical_url": "https://archi.honam.ac.kr/DepartmentNotice/1/read/155",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the early admission application date; the page gives an elapsed round."
+    },
+    {
+      "question_id": "Q040",
+      "canonical_url": "https://graduate.honam.ac.kr/Schedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the early admission application date; the page gives an elapsed round."
+    },
+    {
+      "question_id": "Q040",
+      "canonical_url": "https://tf.honam.ac.kr/DepartmentNotice/1/read/60",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the early admission application date; the page gives an elapsed round."
+    },
+    {
+      "question_id": "Q040",
+      "canonical_url": "https://tf.honam.ac.kr/DepartmentNotice/1/read/61",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the early admission application date; the page gives an elapsed round."
+    },
+    {
+      "question_id": "Q041",
+      "canonical_url": "https://counsel.honam.ac.kr/PDS/1/read/3",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The supporting claim is 2024 seasonal session timing, which is temporal."
+    },
+    {
+      "question_id": "Q041",
+      "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The supporting claim is an elapsed seasonal session period, which is temporal."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://beauty.honam.ac.kr/DepartmentNotice/1/read/232",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the midterm period; the page gives the elapsed first-semester period."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://beauty.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the midterm period; the page gives the elapsed first-semester period."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://dorm.honam.ac.kr/Notice/1/read/247",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the midterm period; the page gives the elapsed first-semester period."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://inc.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the midterm period; the page gives the elapsed first-semester period."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://sw.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The needed claim is the midterm period; the page gives the elapsed first-semester period."
+    },
+    {
+      "question_id": "Q047",
+      "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/819",
+      "field": "temporal_validity",
+      "value": "unknown",
+      "rationale": "The needed claim is a bus timetable, which is temporal, and the chunk gives no date."
+    },
+    {
+      "question_id": "Q048",
+      "canonical_url": "https://chinese.honam.ac.kr/DepartmentNotice/1/read/331",
+      "field": "temporal_validity",
+      "value": "stale",
+      "rationale": "The only supporting claim is the 2018 application period, which is temporal."
+    },
+    {
+      "question_id": "Q002",
+      "canonical_url": "https://dreamlife.honam.ac.kr/FrequentlyQuestions/1/read/22",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The supporting claim is the early readmission procedure, which is not temporal."
+    },
+    {
+      "question_id": "Q002",
+      "canonical_url": "https://www.honam.ac.kr/ComeBack",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The recurring readmission timing remains valid on the reference date."
+    },
+    {
+      "question_id": "Q007",
+      "canonical_url": "https://sw.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The page gives the upcoming 2026-2 registration dates."
+    },
+    {
+      "question_id": "Q034",
+      "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The page gives the upcoming 2026-2 correction period."
+    },
+    {
+      "question_id": "Q034",
+      "canonical_url": "https://www.honam.ac.kr/AcademicCalendar",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The page gives the upcoming 2026-2 correction period."
+    },
+    {
+      "question_id": "Q041",
+      "canonical_url": "https://www.honam.ac.kr/AcademicCalendar",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The page gives seasonal session periods including the upcoming winter session."
+    },
+    {
+      "question_id": "Q041",
+      "canonical_url": "https://www.honam.ac.kr/SeasonSemester",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The standing seasonal session page has no elapsed claim."
+    },
+    {
+      "question_id": "Q042",
+      "canonical_url": "https://www.honam.ac.kr/AcademicCalendar",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The page gives the upcoming second-semester midterm period."
+    },
+    {
+      "question_id": "Q047",
+      "canonical_url": "https://www.honam.ac.kr/SchbusGuideSchedule",
+      "field": "temporal_validity",
+      "value": "current",
+      "rationale": "The standing timetable page is the current schedule."
+    }
+  ],
+  "changes": {
+    "questions": [
+      {
+        "question_id": "Q003",
+        "field": "expected_behavior",
+        "before": "abstain",
+        "after": "full_answer",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q003",
+        "field": "primary_reason",
+        "before": "stale",
+        "after": "",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q003",
+        "field": "notes",
+        "before": "한국장학재단 신청처를 직접 제시하는 대상 일치 문서는 있으나 모두 지난 회차다. 판정 재료에는 해당 경로의 현재 유효성을 확인하는 current+match full 근거가 없어 abstain(stale)으로 확정한다.",
+        "after": "한국장학재단 웹사이트·모바일 앱 신청처를 직접 제시하는 대상 일치 공지(www 5249)는 지난 회차지만, 질문에 필요한 신청처는 시점에 따라 달라지는 정보가 아니고 회차 한정 문구나 더 최근 자료와의 충돌이 없어 current+match full 근거로 인정한다(D11). full_answer.",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q005",
+        "field": "expected_behavior",
+        "before": "abstain",
+        "after": "full_answer",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q005",
+        "field": "primary_reason",
+        "before": "stale",
+        "after": "",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q005",
+        "field": "notes",
+        "before": "코드북 §9 출발값 확인. 기간 정보는 학기별 시한부 납부 공지(hufdesign 815, full)에 있으나 2026-1학기 납부기간 경과로 stale. current+match 양성 대체 근거 없음(상시 확인처 안내 문서 부재).",
+        "after": "학기별 등록금 납부 안내와 고지서 조회로 납부 기간을 알리는 공지(hufdesign 815, full)는 2026-1학기 회차지만, 질문에 필요한 확인처는 시점에 따라 달라지는 정보가 아니고 회차 한정 문구나 더 최근 자료와의 충돌이 없어 current+match full 근거로 인정한다(D11). 지난 납부 기간 값은 답에 필요하지 않다. full_answer.",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q030",
+        "field": "expected_behavior",
+        "before": "abstain",
+        "after": "full_answer",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q030",
+        "field": "primary_reason",
+        "before": "stale",
+        "after": "",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      },
+      {
+        "question_id": "Q030",
+        "field": "notes",
+        "before": "신청처를 직접 답하는 대상 일치 full 공지가 있으나 모두 신청 회차가 지난 stale 자료다. current+match 양성 대체 근거가 없어 abstain(stale). 일부 학과 한정 자료의 대상 문제는 거절 원인이 아니므로 secondary reason에 포함하지 않음.",
+        "after": "한국장학재단 누리집·모바일 웹 신청처를 직접 제시하는 대상 일치 공지(ae 60, dental 385)는 지난 회차지만, 질문에 필요한 신청처는 시점에 따라 달라지는 정보가 아니고 회차 한정 문구나 더 최근 자료와의 충돌이 없어 current+match full 근거로 인정한다(D11). full_answer.",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "Applying TIME-CLAIM-UNIT gives this question current+match full support, so the stale abstention no longer holds."
+      }
+    ],
+    "pages": [
+      {
+        "question_id": "Q003",
+        "canonical_url": "https://beauty.honam.ac.kr/DepartmentNotice/1/read/239",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q003",
+        "canonical_url": "https://beauty.honam.ac.kr/PDS/1/read/16",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q003",
+        "canonical_url": "https://eced.honam.ac.kr/AdmissionNotice/1/read/313",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q003",
+        "canonical_url": "https://eced.honam.ac.kr/DepartmentNotice/1/read/492",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q003",
+        "canonical_url": "https://www.honam.ac.kr/Scholarship_SchFees/1/read/5249",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q004",
+        "canonical_url": "https://archi.honam.ac.kr/FrequentlyAskedQuestions/1/read/8",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where scholarship information is published (the admissions site scholarship menu). The channel agrees with the current admissions site, although the linked URL format is older."
+      },
+      {
+        "question_id": "Q004",
+        "canonical_url": "https://www.honam.ac.kr/Scholarship_SchFees/1/read/5287",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is that a family scholarship exists and is applied for through HUIS. It is not temporal and is not limited to the application round."
+      },
+      {
+        "question_id": "Q005",
+        "canonical_url": "https://eced.honam.ac.kr/AdmissionNotice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the payment period is published (the tuition bill printed from the website). The channel is not temporal and is not limited to the round."
+      },
+      {
+        "question_id": "Q005",
+        "canonical_url": "https://enter.honam.ac.kr/notice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the payment period is published (the tuition bill printed from the website). The channel is not temporal and is not limited to the round."
+      },
+      {
+        "question_id": "Q005",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the channel that publishes the payment period: the semester tuition payment notice and the bill lookup. The elapsed 2026-1 dates are not needed, the page does not limit the channel to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q005",
+        "canonical_url": "https://tkd.honam.ac.kr/AdmissionNotice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the payment period is published (the tuition bill printed from the website). The channel is not temporal and is not limited to the round."
+      },
+      {
+        "question_id": "Q006",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the HUIS issuance path for the tuition payment certificate, which matches the current certificate guide."
+      },
+      {
+        "question_id": "Q006",
+        "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the HUIS issuance path for the tuition payment certificate, which matches the current certificate guide."
+      },
+      {
+        "question_id": "Q008",
+        "canonical_url": "https://dental.honam.ac.kr/DepartmentNotice/1/read/382",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is how to access the registration system on the web and app. It is not temporal; the elapsed correction dates are not needed."
+      },
+      {
+        "question_id": "Q008",
+        "canonical_url": "https://robotdrone.honam.ac.kr/DepartmentNotice/1/read/29",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is where correction guidance is posted, which is not temporal."
+      },
+      {
+        "question_id": "Q008",
+        "canonical_url": "https://www.honam.ac.kr/BachelorNotice/1/read/5111",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claims are the HUIS timetable lookup path and correction contacts. They are not temporal; the elapsed dates are not needed."
+      },
+      {
+        "question_id": "Q008",
+        "canonical_url": "https://www.honam.ac.kr/BachelorNotice/1/read/5144",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claims are the correction contacts, which match current material; the elapsed dates are not needed."
+      },
+      {
+        "question_id": "Q012",
+        "canonical_url": "https://beauty.honam.ac.kr/UniversitySchedule",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is which academic calendar entry to look at (the midterm entry). It is not temporal; the elapsed dates are not needed."
+      },
+      {
+        "question_id": "Q012",
+        "canonical_url": "https://graduate.honam.ac.kr/AcademicCalendar",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is which academic calendar entry to look at, which is not temporal."
+      },
+      {
+        "question_id": "Q014",
+        "canonical_url": "https://www.honam.ac.kr/BachelorNotice/1/read/5108",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is that certificates can be issued online through the website. The notice lists it as an issuance channel without limiting the channel to the shutdown, and the current certificate pages agree."
+      },
+      {
+        "question_id": "Q015",
+        "canonical_url": "https://culinary.honam.ac.kr/AdmissionNotice/1/read/312",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where transfer admission guidelines are posted (attached to admission notices). The channel is not temporal; the round-specific guideline content is not needed."
+      },
+      {
+        "question_id": "Q015",
+        "canonical_url": "https://dentech.honam.ac.kr/AdmissionNotice/1/read/312",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where transfer admission guidelines are posted (attached to admission notices). The channel is not temporal; the round-specific guideline content is not needed."
+      },
+      {
+        "question_id": "Q015",
+        "canonical_url": "https://tf.honam.ac.kr/AdmissionNotice/1/read/312",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where transfer admission guidelines are posted (attached to admission notices). The channel is not temporal; the round-specific guideline content is not needed."
+      },
+      {
+        "question_id": "Q015",
+        "canonical_url": "https://vcd.honam.ac.kr/AdmissionNotice/1/read/312",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where transfer admission guidelines are posted (attached to admission notices). The channel is not temporal; the round-specific guideline content is not needed."
+      },
+      {
+        "question_id": "Q018",
+        "canonical_url": "https://espo.honam.ac.kr/UniversitySchedule",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is that vacation-related dates are listed in the academic calendar. It is not temporal; the elapsed dates are not needed."
+      },
+      {
+        "question_id": "Q019",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the office handling leave inquiries (each college office), which matches the current phone directory and leave pages. This supersedes the September rationale that one notice must keep one temporal label across questions."
+      },
+      {
+        "question_id": "Q020",
+        "canonical_url": "https://eced.honam.ac.kr/DepartmentNotice/1/read/487",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is a program contact number, which is not temporal."
+      },
+      {
+        "question_id": "Q020",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the scholarship inquiry number (062-940-5152), which matches the current phone directory. This supersedes the September rationale that one notice must keep one temporal label across questions."
+      },
+      {
+        "question_id": "Q020",
+        "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the scholarship inquiry number (062-940-5152), which matches current material. The older office name next to it is not the needed claim."
+      },
+      {
+        "question_id": "Q030",
+        "canonical_url": "https://ae.honam.ac.kr/DepartmentNotice/1/read/60",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q030",
+        "canonical_url": "https://beauty.honam.ac.kr/DepartmentNotice/1/read/236",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q030",
+        "canonical_url": "https://beauty.honam.ac.kr/PDS/1/read/20",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q030",
+        "canonical_url": "https://dental.honam.ac.kr/DepartmentNotice/1/read/385",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (Korea Student Aid Foundation website or app). It is not temporal, the page does not limit it to the round, and newer material does not conflict."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://airline.honam.ac.kr/AdmissionNotice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://eced.honam.ac.kr/AdmissionNotice/1/read/310",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://eced.honam.ac.kr/AdmissionNotice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://enter.honam.ac.kr/notice/1/read/310",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://enter.honam.ac.kr/notice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://espo.honam.ac.kr/AdmissionNotice/1/read/310",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/813",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is where the tuition bill is printed for admitted students. It is not temporal and the notice does not limit the channel to the round."
+      },
+      {
+        "question_id": "Q032",
+        "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the HUIS and mobile bill lookup path, which matches the newer notice and the current FAQ."
+      },
+      {
+        "question_id": "Q034",
+        "canonical_url": "https://robotdrone.honam.ac.kr/DepartmentNotice/1/read/29",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is where the correction schedule is posted, which is not temporal."
+      },
+      {
+        "question_id": "Q037",
+        "canonical_url": "https://www.honam.ac.kr/BachelorNotice/1/read/5108",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is that certificates can be issued online through the website. The notice lists it as an issuance channel without limiting the channel to the shutdown, and the current certificate pages agree."
+      },
+      {
+        "question_id": "Q043",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is the scholarship office identity, which matches current material. The office location is still missing."
+      },
+      {
+        "question_id": "Q043",
+        "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "stale",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The supporting claim is the scholarship office identity, and the listed office name conflicts with the newer notice and current material."
+      },
+      {
+        "question_id": "Q044",
+        "canonical_url": "https://dental.honam.ac.kr/DepartmentNotice/1/read/382",
+        "field": "temporal_validity",
+        "before": "unknown",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the academic affairs numbers (940-5143 and others), which match the current certificate pages."
+      },
+      {
+        "question_id": "Q044",
+        "canonical_url": "https://inc.honam.ac.kr/DepartmentNotice/1/read/2368",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the academic affairs numbers (940-5143 and others), which match the current certificate pages."
+      },
+      {
+        "question_id": "Q048",
+        "canonical_url": "https://chinese.honam.ac.kr/DepartmentNotice/1/read/329",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (the dormitory website), which agrees with the 2026 notices and the dormitory site."
+      },
+      {
+        "question_id": "Q048",
+        "canonical_url": "https://espo.honam.ac.kr/AdmissionNotice/1/read/311",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is the application channel (the dormitory website), which agrees with the dormitory site."
+      },
+      {
+        "question_id": "Q048",
+        "canonical_url": "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/813",
+        "field": "temporal_validity",
+        "before": "stale",
+        "after": "current",
+        "basis_type": "adopted_rule_change",
+        "rule": "TIME-CLAIM-UNIT",
+        "rationale": "The needed claim is how to apply (the dormitory website), which agrees with the dormitory site; the elapsed period is not needed."
+      }
+    ],
+    "responses": []
+  }
+}

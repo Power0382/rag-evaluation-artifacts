@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Re-aggregate the frozen RAG audit using public artifacts and Python 3.11+.
 
-Archive adaptation: expected success totals changed to adopted September values.
+Archive adaptation: expected success totals default to the adopted September values;
+--expected-strict and --expected-deployable select another adopted version such as the October revision.
 Scoring functions and synthetic checks are unchanged.
 This script reads data only; it does not query a model, database, or network.
 Usage:
@@ -40,7 +41,7 @@ def unique_index(rows: list[dict[str, Any]], field: str) -> dict[str, dict[str, 
     return result
 
 
-def run(repo: Path) -> dict[str, Any]:
+def run(repo: Path, expected_strict: tuple[int, int] = (30, 29), expected_deployable: int = 39) -> dict[str, Any]:
     repo = repo.resolve()
     if not (repo / "eval" / "score_v4.py").is_file():
         raise ValueError("--repo must contain eval/score_v4.py")
@@ -86,8 +87,8 @@ def run(repo: Path) -> dict[str, Any]:
 
     success = strict_ids(ids)
     success49 = strict_ids(ids - {"Q035"})
-    if (len(success), len(success49)) != (30, 29):
-        raise AssertionError("Results do not match the adopted September revision")
+    if (len(success), len(success49)) != expected_strict:
+        raise AssertionError(f"Strict success {len(success)}/50 and {len(success49)}/49 differ from the expected {expected_strict}")
     fail_content = {q for q in ids if judgments[q]["content_accuracy"] not in
                     {"fully_correct", "not_applicable"}}
     fail_ground = {q for q in ids if not common.grounding_pass(judgments[q])}
@@ -112,7 +113,7 @@ def run(repo: Path) -> dict[str, Any]:
     if len(page_idx) != len(pages) or len(chunk_idx) != len(chunks):
         raise ValueError("Duplicate qrel keys would be silently overwritten by the scorer")
     sets = scorer.metric_question_sets(pages, chunks, included_question_ids=ids)
-    expected_ns = {"page_support": 45, "page_deployable": 39, "text_evidence": 38}
+    expected_ns = {"page_support": 45, "page_deployable": expected_deployable, "text_evidence": 38}
     if {k: len(v) for k, v in sets.items()} != expected_ns:
         raise AssertionError("Unexpected metric eligibility sets")
     full_page = {x["question_id"] for x in pages if x["support_grade"] == "full"} & sets["page_support"]
@@ -243,14 +244,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, type=Path)
     parser.add_argument("--output", type=Path, help="Write UTF-8 JSON; omit to print")
+    parser.add_argument("--expected-strict", nargs=2, type=int, default=(30, 29), metavar=("N50", "N49"))
+    parser.add_argument("--expected-deployable", type=int, default=39, metavar="N")
     args = parser.parse_args()
     try:
-        result = run(args.repo)
+        result = run(args.repo, tuple(args.expected_strict), args.expected_deployable)
         text = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(text, encoding="utf-8")
-            print(f"Wrote {args.output}; strict=30/50 and 29/49; {result['boundary_checks_passed']} boundary checks passed")
+            strict = result["strict_success"]
+            print(f"Wrote {args.output}; strict={strict['all_50']['success']}/50 and {strict['exclude_Q035']['success']}/49; "
+                  f"{result['boundary_checks_passed']} boundary checks passed")
         else:
             print(text, end="")
     except (OSError, ValueError, KeyError, AssertionError, ImportError) as exc:

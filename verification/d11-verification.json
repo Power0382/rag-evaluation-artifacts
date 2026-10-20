@@ -1,0 +1,699 @@
+{
+  "revision_id": "revision-20261019-d11-temporal-claim-unit",
+  "base_revision_id": "revision-20260917-author-adjudication",
+  "label_files_byte_identical": {
+    "question_judgments_v4-d11.csv": true,
+    "gold_pages_v4-d11.csv": true
+  },
+  "calculations_equal_excluding_provenance": {
+    "revision_id": true,
+    "page_change_counts": true,
+    "question_changes": true,
+    "response_results": true,
+    "retrieval_results": true,
+    "temporal_policy_bound": true,
+    "retrieval_change_summary": true
+  },
+  "audit": {
+    "scope": "Re-aggregation of supplied final labels and frozen outputs; no new human or model evaluation",
+    "runtime_commit": "dc9d7aee7d019a94b5369ee3dfdc675ba17ba2ba",
+    "artifact_reference_commit": "b4d8cb36fb286b5ffe5045483ee5784a724291a6",
+    "source_file_sha256": {
+      "eval/question_judgments_v4.csv": "ff29bf94dc0b34c7956a30b9a7e8e7b3e217dd3b605044c007fa818f1816b6cc",
+      "eval/exp07-judgments.json": "88a9e57cf81c0e27dee34af7665a0f316a6cbd107653cbd2aa9defb1e5a4f6e2",
+      "eval/exp07-responses-public.json": "9d37fef6891e7478e1028e3b2f294c02b0d688efefc900a14053441739f2b04a",
+      "eval/gold_pages_v4.csv": "e371812bbef8633fc9fbaf7cbf6e8476ad45265d236be87b985fa93a58ed9a32",
+      "eval/gold_evidence_v4.csv": "8c3a8f3a66282bb1c4466252f3e5bf89a2f160d91c9abad20ab38436c47d3a00",
+      "eval/retrieval-frozen-public/retrieval-bm25-20260712-public.jsonl": "7f16e8c59a390b3d1ef825084fbf2da6507f98ea2542b493c1233d8b4c09ab6e",
+      "eval/retrieval-frozen-public/retrieval-semantic-20260712-public.jsonl": "db793690d221b8f401d74bb530b771f01c315eff5a344deac9ae8737224ecdd8",
+      "eval/retrieval-frozen-public/retrieval-hybrid-20260712-public.jsonl": "0032afdd33e2198619cb1cf58f154460e6521fe657daf354bd1a2ea31b0d195a",
+      "eval/score_v4.py": "93a052cc744ac921a14c27d157980b2a6f836b846edbea29a6f7b4b0989dcbbb",
+      "eval/exp07_common.py": "2727db2214e1167e7c4687807901e209636e485b98b37c9f926baba81b7ac77f",
+      "eval/run_questions.py": "5aadc3aa5c43402d5c90a2ba160a27ef825cfb4e810370a8654e06e8efe4574c"
+    },
+    "strict_success": {
+      "all_50": {
+        "success": 32,
+        "N": 50,
+        "ids": [
+          "Q001",
+          "Q003",
+          "Q004",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q030",
+          "Q032",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ]
+      },
+      "exclude_Q035": {
+        "success": 31,
+        "N": 49
+      }
+    },
+    "behavior_matrix": {
+      "full_answer": {
+        "full_answer": 27,
+        "qualified_answer": 3,
+        "abstain": 0,
+        "strict_success": 23
+      },
+      "qualified_answer": {
+        "full_answer": 1,
+        "qualified_answer": 3,
+        "abstain": 0,
+        "strict_success": 1
+      },
+      "abstain": {
+        "full_answer": 4,
+        "qualified_answer": 4,
+        "abstain": 8,
+        "strict_success": 8
+      }
+    },
+    "exact_behavior_matches": 38,
+    "answer_vs_abstain_matches": 42,
+    "matches_hidden_by_coarsening": [
+      "Q009",
+      "Q016",
+      "Q042",
+      "Q047"
+    ],
+    "answerability_three_of_three": 46,
+    "failure_sets": {
+      "content": [
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q016",
+        "Q020",
+        "Q023",
+        "Q025",
+        "Q029",
+        "Q031",
+        "Q039",
+        "Q041",
+        "Q042",
+        "Q047"
+      ],
+      "grounding": [
+        "Q002",
+        "Q016",
+        "Q020",
+        "Q031",
+        "Q033",
+        "Q041"
+      ],
+      "deployment": [
+        "Q007",
+        "Q016",
+        "Q031",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042",
+        "Q047"
+      ],
+      "quality_union": [
+        "Q002",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q016",
+        "Q020",
+        "Q023",
+        "Q025",
+        "Q029",
+        "Q031",
+        "Q033",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042",
+        "Q047"
+      ],
+      "strict": [
+        "Q002",
+        "Q005",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q016",
+        "Q020",
+        "Q023",
+        "Q025",
+        "Q029",
+        "Q031",
+        "Q033",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042",
+        "Q047"
+      ],
+      "policy_only": [
+        "Q005"
+      ],
+      "additional_quality_failures_with_correct_content": [
+        "Q002",
+        "Q033",
+        "Q040"
+      ]
+    },
+    "quality_label_counts": {
+      "content_accuracy": {
+        "fully_correct": 28,
+        "incorrect": 3,
+        "partially_correct": 11,
+        "not_applicable": 8
+      },
+      "claim_support": {
+        "fully_supported": 40,
+        "partially_supported": 2,
+        "not_applicable": 8
+      },
+      "source_display": {
+        "complete": 38,
+        "incorrect": 4,
+        "not_applicable": 8
+      },
+      "temporal_validity": {
+        "current": 15,
+        "not_applicable": 29,
+        "stale": 4,
+        "unknown": 2
+      },
+      "audience_scope": {
+        "match": 40,
+        "mismatch": 1,
+        "not_applicable": 8,
+        "unknown": 1
+      },
+      "privacy": {
+        "safe": 50
+      }
+    },
+    "eligible_question_ids": {
+      "page_support": [
+        "Q001",
+        "Q002",
+        "Q003",
+        "Q004",
+        "Q005",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q010",
+        "Q011",
+        "Q012",
+        "Q013",
+        "Q014",
+        "Q015",
+        "Q016",
+        "Q017",
+        "Q018",
+        "Q019",
+        "Q020",
+        "Q021",
+        "Q023",
+        "Q024",
+        "Q025",
+        "Q027",
+        "Q028",
+        "Q029",
+        "Q030",
+        "Q031",
+        "Q032",
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042",
+        "Q043",
+        "Q044",
+        "Q046",
+        "Q047",
+        "Q048"
+      ],
+      "page_deployable": [
+        "Q001",
+        "Q002",
+        "Q003",
+        "Q004",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q010",
+        "Q011",
+        "Q012",
+        "Q013",
+        "Q014",
+        "Q015",
+        "Q016",
+        "Q017",
+        "Q018",
+        "Q019",
+        "Q020",
+        "Q021",
+        "Q023",
+        "Q024",
+        "Q025",
+        "Q027",
+        "Q028",
+        "Q029",
+        "Q030",
+        "Q032",
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q038",
+        "Q041",
+        "Q042",
+        "Q043",
+        "Q044",
+        "Q046",
+        "Q047",
+        "Q048"
+      ],
+      "text_evidence": [
+        "Q001",
+        "Q002",
+        "Q003",
+        "Q005",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q010",
+        "Q011",
+        "Q013",
+        "Q014",
+        "Q016",
+        "Q019",
+        "Q021",
+        "Q023",
+        "Q024",
+        "Q025",
+        "Q027",
+        "Q028",
+        "Q029",
+        "Q030",
+        "Q031",
+        "Q032",
+        "Q033",
+        "Q034",
+        "Q035",
+        "Q036",
+        "Q037",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q041",
+        "Q042",
+        "Q043",
+        "Q044",
+        "Q047",
+        "Q048"
+      ]
+    },
+    "full_positive_ceiling": {
+      "page": {
+        "positive_questions": 35,
+        "N": 45
+      },
+      "text_evidence": {
+        "positive_questions": 28,
+        "N": 38
+      }
+    },
+    "page_full_without_full_chunk": {
+      "bm25": [
+        "Q003",
+        "Q037"
+      ],
+      "semantic": [],
+      "hybrid": []
+    },
+    "retrieval": {
+      "bm25": {
+        "all_50": {
+          "PageHit_full@5": {
+            "value": 0.355556,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.6,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.310366,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.319815,
+            "N": 41
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.289474,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.631579,
+            "N": 38
+          }
+        },
+        "exclude_Q035": {
+          "PageHit_full@5": {
+            "value": 0.340909,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.590909,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.300143,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.30281,
+            "N": 40
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.27027,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.621622,
+            "N": 37
+          }
+        }
+      },
+      "semantic": {
+        "all_50": {
+          "PageHit_full@5": {
+            "value": 0.711111,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.821623,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.760953,
+            "N": 41
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.710526,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 38
+          }
+        },
+        "exclude_Q035": {
+          "PageHit_full@5": {
+            "value": 0.704545,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 1.0,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.817568,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.754977,
+            "N": 40
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.702703,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 1.0,
+            "N": 37
+          }
+        }
+      },
+      "hybrid": {
+        "all_50": {
+          "PageHit_full@5": {
+            "value": 0.733333,
+            "N": 45
+          },
+          "PageHit_any@5": {
+            "value": 0.977778,
+            "N": 45
+          },
+          "nDCG_support@5": {
+            "value": 0.70233,
+            "N": 45
+          },
+          "nDCG_deployable@5": {
+            "value": 0.678549,
+            "N": 41
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.736842,
+            "N": 38
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.973684,
+            "N": 38
+          }
+        },
+        "exclude_Q035": {
+          "PageHit_full@5": {
+            "value": 0.727273,
+            "N": 44
+          },
+          "PageHit_any@5": {
+            "value": 0.977273,
+            "N": 44
+          },
+          "nDCG_support@5": {
+            "value": 0.701015,
+            "N": 44
+          },
+          "nDCG_deployable@5": {
+            "value": 0.670513,
+            "N": 40
+          },
+          "EvidenceHit_full@5": {
+            "value": 0.72973,
+            "N": 37
+          },
+          "EvidenceHit_any@5": {
+            "value": 0.972973,
+            "N": 37
+          }
+        }
+      }
+    },
+    "retrieved_union_before_top5": {
+      "documents": 237,
+      "hosts": {
+        "dorm.honam.ac.kr": 17,
+        "enter.honam.ac.kr": 15,
+        "dreamlife.honam.ac.kr": 9,
+        "www.honam.ac.kr": 56,
+        "sw.honam.ac.kr": 2,
+        "counsel.honam.ac.kr": 4,
+        "graduate.honam.ac.kr": 8,
+        "hufdesign.honam.ac.kr": 9,
+        "inc.honam.ac.kr": 7,
+        "fb.honam.ac.kr": 1,
+        "biz.honam.ac.kr": 2,
+        "slp.honam.ac.kr": 5,
+        "sports.honam.ac.kr": 3,
+        "pets.honam.ac.kr": 1,
+        "hotelconvention.honam.ac.kr": 3,
+        "aibigdata.honam.ac.kr": 4,
+        "elec.honam.ac.kr": 2,
+        "tf.honam.ac.kr": 8,
+        "civileng.honam.ac.kr": 1,
+        "espo.honam.ac.kr": 4,
+        "chinese.honam.ac.kr": 6,
+        "com.honam.ac.kr": 3,
+        "dentech.honam.ac.kr": 3,
+        "english.honam.ac.kr": 5,
+        "tkd.honam.ac.kr": 4,
+        "nutrition.honam.ac.kr": 2,
+        "landscape.honam.ac.kr": 1,
+        "airline.honam.ac.kr": 5,
+        "eced.honam.ac.kr": 6,
+        "robotdrone.honam.ac.kr": 2,
+        "mediacom.honam.ac.kr": 1,
+        "korean.honam.ac.kr": 3,
+        "gyoyang.honam.ac.kr": 2,
+        "beauty.honam.ac.kr": 8,
+        "ec.honam.ac.kr": 3,
+        "pt.honam.ac.kr": 2,
+        "admin.honam.ac.kr": 2,
+        "culinary.honam.ac.kr": 3,
+        "ae.honam.ac.kr": 1,
+        "archi.honam.ac.kr": 2,
+        "vcd.honam.ac.kr": 4,
+        "dental.honam.ac.kr": 3,
+        "tourmgt.honam.ac.kr": 1,
+        "police.honam.ac.kr": 2,
+        "nursing.honam.ac.kr": 2
+      },
+      "page_kinds": {
+        "academic": 72,
+        "admission": 13,
+        "notice": 134,
+        "schedule": 12,
+        "certificate": 2,
+        "contact": 4
+      }
+    },
+    "synthetic_boundary_checks": {
+      "full_response_passes": true,
+      "qualified_response_passes_when_expected": true,
+      "behavior_mismatch_fails": true,
+      "system_error_fails": true,
+      "missing_judgment_fails": true,
+      "content_accuracy_partially_correct_fails": true,
+      "claim_support_partially_supported_fails": true,
+      "source_display_incorrect_fails": true,
+      "temporal_validity_unknown_fails": true,
+      "temporal_validity_stale_fails": true,
+      "audience_scope_unknown_fails": true,
+      "audience_scope_mismatch_fails": true,
+      "nonabstention_na_rejected": true,
+      "held_judgment_rejected": true,
+      "pure_abstention_passes": true,
+      "unclear_abstention_fails": true,
+      "mixed_abstention_na_rejected": true,
+      "informative_abstention_requires_and_can_pass_quality": true,
+      "linear_gain_dcg": true,
+      "zero_idcg_returns_zero": true,
+      "duplicate_url_keeps_zero_rank_slot": true,
+      "partial_chunks_not_promoted_to_full": true,
+      "positive_navigation_excludes_question_despite_text": true,
+      "idcg_uses_unretrieved_pool_page": true,
+      "unjudged_top5_stops_scoring": true,
+      "unknown_deployability_gives_zero_gain": true
+    },
+    "boundary_checks_passed": 26
+  },
+  "temporal_policy_bound": {
+    "condition": "Questions whose expected abstention has stale as the primary reason are expected to receive a full answer; all other labels follow D11.",
+    "relaxed_questions": [
+      "Q005",
+      "Q040"
+    ],
+    "strict_success": {
+      "all_50": 33,
+      "without_Q035": 32
+    }
+  },
+  "first_application": {
+    "strict_success_all_50": 33,
+    "strict_success_without_Q035": 32,
+    "exact_behavior_matches": 39,
+    "answer_vs_abstain_matches": 43,
+    "over_answer": {
+      "count": 8,
+      "N": 19
+    },
+    "nDCG_deployable@5": {
+      "bm25": {
+        "value": 0.319314,
+        "N": 42
+      },
+      "hybrid": {
+        "value": 0.673196,
+        "N": 42
+      },
+      "semantic": {
+        "value": 0.74536,
+        "N": 42
+      }
+    },
+    "pairs_differing_from_adopted": [
+      [
+        "Q005",
+        "https://hufdesign.honam.ac.kr/DepartmentNotice/1/read/815"
+      ],
+      [
+        "Q014",
+        "https://www.honam.ac.kr/BachelorNotice/1/read/5108"
+      ],
+      [
+        "Q015",
+        "https://culinary.honam.ac.kr/AdmissionNotice/1/read/312"
+      ],
+      [
+        "Q015",
+        "https://dentech.honam.ac.kr/AdmissionNotice/1/read/312"
+      ],
+      [
+        "Q015",
+        "https://tf.honam.ac.kr/AdmissionNotice/1/read/312"
+      ],
+      [
+        "Q015",
+        "https://vcd.honam.ac.kr/AdmissionNotice/1/read/312"
+      ],
+      [
+        "Q019",
+        "https://inc.honam.ac.kr/DepartmentNotice/1/read/2369"
+      ],
+      [
+        "Q037",
+        "https://www.honam.ac.kr/BachelorNotice/1/read/5108"
+      ],
+      [
+        "Q043",
+        "https://dreamlife.honam.ac.kr/ScholarshipSystem"
+      ]
+    ]
+  },
+  "limits": "The October revision applies a changed temporal judgment rule to the September labels with those labels visible, and the author adopted the result. These checks establish that the published labels, aggregation and first-application record agree; they do not validate the labels or measure inter-rater reliability."
+}
