@@ -3,7 +3,8 @@
 
 This verifies source bytes, adopted-label regeneration, independent aggregation and
 synthetic implementation boundaries for the September revision and for the October
-revision built on it, plus retrieval sensitivity for the September revision. It is NOT
+revision built on it, plus retrieval sensitivity for the September revision and the
+question-level paired comparison of retrieval configurations under the October revision. It is NOT
 independent human judgment validation and does not regenerate retrieval or model responses.
 """
 from __future__ import annotations
@@ -12,6 +13,7 @@ from pathlib import Path
 from typing import Any
 HERE=Path(__file__).resolve().parent
 D11=HERE/'d11'
+PAIRS=HERE/'paired-retrieval'
 
 def read_json(p:Path)->Any:return json.loads(p.read_text(encoding='utf-8-sig'))
 def read_csv(p:Path)->list[dict[str,str]]:
@@ -63,6 +65,28 @@ def verify_d11()->dict[str,Any]:
     return {'strict':audit['strict_success']['all_50']['success'],'strict_without_Q035':audit['strict_success']['exclude_Q035']['success'],
             'exact':audit['exact_behavior_matches'],'binary':audit['answer_vs_abstain_matches'],'synthetic_checks':audit['boundary_checks_passed'],
             'label_byte_checks':len(equal),'first_application_strict':first_counts[0]}
+def verify_pairs()->dict[str,Any]:
+    subprocess.run([sys.executable,'-I','-B',str(PAIRS/'build-paired-retrieval.py')],check=True)
+    names=['per-question-scores.csv','paired-comparison.json','README.md']
+    equal={n:(PAIRS/'canonical'/n).read_bytes()==(PAIRS/'recomputed'/n).read_bytes() for n in names}
+    assert all(equal.values()),equal
+    rows={(tuple(x['pair']),x['metric']):x for x in read_json(PAIRS/'recomputed/paired-comparison.json')['comparisons']['all_50']}
+    sh=lambda m:rows[(('semantic','hybrid'),m)]
+    # The manuscript reads the semantic-hybrid hit differences as single-question gaps and the
+    # nDCG differences as spread over many questions; these are the values it reports.
+    single={m:(sh(m)['first_better_ids'],sh(m)['second_better_ids']) for m in ['PageHit_full@5','PageHit_any@5','EvidenceHit_full@5','EvidenceHit_any@5']}
+    assert single=={'PageHit_full@5':([],['Q005']),'PageHit_any@5':(['Q024'],[]),'EvidenceHit_full@5':([],['Q005']),'EvidenceHit_any@5':(['Q024'],[])},single
+    ndcg={m:(sh(m)['first_better'],sh(m)['tie'],sh(m)['second_better'],sh(m)['mean_difference'],sh(m)['bootstrap_95_interval']) for m in ['nDCG_support@5','nDCG_deployable@5']}
+    assert ndcg=={'nDCG_support@5':(28,6,11,0.119293,[0.055584,0.182289]),'nDCG_deployable@5':(17,18,6,0.082404,[0.009225,0.157572])},ndcg
+    above_bm25=[(pair[0],m) for (pair,m),r in rows.items() if pair[1]=='bm25' and r['bootstrap_95_interval'][0]>0]
+    assert len(above_bm25)==12,above_bm25
+    summary={'revision_id':read_json(PAIRS/'recomputed/paired-comparison.json')['revision_id'],'files_byte_identical':equal,
+             'semantic_vs_hybrid_hit_differences':{m:{'semantic_better':a,'hybrid_better':b} for m,(a,b) in single.items()},
+             'semantic_vs_hybrid_ndcg':{m:{'semantic_better':v[0],'tie':v[1],'hybrid_better':v[2],'mean_difference':v[3],'bootstrap_95_interval':v[4]} for m,v in ndcg.items()},
+             'comparisons_against_bm25_with_interval_above_zero':len(above_bm25),
+             'limits':'Intervals and tests describe variation within the fixed, development-exposed questions and are not corrected for multiple comparisons.'}
+    (HERE.parent/'verification/paired-retrieval-verification.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    return {'paired_file_byte_checks':len(equal),'semantic_hybrid_hit_gaps':'Q005/Q024','bm25_intervals_above_zero':len(above_bm25)}
 def main()->None:
     subprocess.run([sys.executable,'-I','-B',str(HERE/'rebuild.py')],check=True)
     names=['question_judgments_v4-revised.csv','gold_pages_v4-revised.csv','gold_evidence_v4-revised.csv','exp07-judgments-revised.json']
@@ -147,6 +171,7 @@ def main()->None:
     target=HERE.parent/'verification/deterministic-verification.json';target.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'verification':'passed','label_byte_checks':len(equal),'synthetic_checks':audit['boundary_checks_passed'],'strict':30,'exact':36,'binary':40,'initial_sensitivity':max_initial,'dedup_sensitivity':max_dup},ensure_ascii=False))
     print(json.dumps({'d11_verification':'passed',**verify_d11()},ensure_ascii=False))
+    print(json.dumps({'paired_retrieval_verification':'passed',**verify_pairs()},ensure_ascii=False))
 if __name__=='__main__':
     try:main()
     except (OSError,ValueError,KeyError,AssertionError,subprocess.CalledProcessError) as e:

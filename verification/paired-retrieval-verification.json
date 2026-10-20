@@ -1,0 +1,58 @@
+{
+  "revision_id": "revision-20261019-d11-temporal-claim-unit",
+  "files_byte_identical": {
+    "per-question-scores.csv": true,
+    "paired-comparison.json": true,
+    "README.md": true
+  },
+  "semantic_vs_hybrid_hit_differences": {
+    "PageHit_full@5": {
+      "semantic_better": [],
+      "hybrid_better": [
+        "Q005"
+      ]
+    },
+    "PageHit_any@5": {
+      "semantic_better": [
+        "Q024"
+      ],
+      "hybrid_better": []
+    },
+    "EvidenceHit_full@5": {
+      "semantic_better": [],
+      "hybrid_better": [
+        "Q005"
+      ]
+    },
+    "EvidenceHit_any@5": {
+      "semantic_better": [
+        "Q024"
+      ],
+      "hybrid_better": []
+    }
+  },
+  "semantic_vs_hybrid_ndcg": {
+    "nDCG_support@5": {
+      "semantic_better": 28,
+      "tie": 6,
+      "hybrid_better": 11,
+      "mean_difference": 0.119293,
+      "bootstrap_95_interval": [
+        0.055584,
+        0.182289
+      ]
+    },
+    "nDCG_deployable@5": {
+      "semantic_better": 17,
+      "tie": 18,
+      "hybrid_better": 6,
+      "mean_difference": 0.082404,
+      "bootstrap_95_interval": [
+        0.009225,
+        0.157572
+      ]
+    }
+  },
+  "comparisons_against_bm25_with_interval_above_zero": 12,
+  "limits": "Intervals and tests describe variation within the fixed, development-exposed questions and are not corrected for multiple comparisons."
+}

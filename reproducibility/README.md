@@ -10,7 +10,7 @@
 python -I -B reproducibility/verify.py
 ```
 
-명령을 실행하면 `recomputed/`와 `d11/recomputed/`가 다시 생성되며, 결과는 다음과 같아야 한다.
+명령을 실행하면 `recomputed/`, `d11/recomputed/`와 `paired-retrieval/recomputed/`가 다시 생성되며, 결과는 다음과 같아야 한다.
 
 | 항목 | 9월 수정 판정 | 10월 수정 판정 |
 | --- | ---: | ---: |
@@ -21,7 +21,7 @@ python -I -B reproducibility/verify.py
 | 판정 파일 바이트 비교 | 4/4 | 2/2 |
 | 합성 경계 검사 | 26/26 | 26/26 |
 
-10월 수정 판정은 기준을 다듬기 전에 처음 적용한 결과(엄격한 종합 성공 33/50)도 다시 계산해 확인한다. 검증 결과는 `verification/deterministic-verification.json`과 `verification/d11-verification.json`에 저장된다. 자료를 읽기 전용으로 받았다면 쓰기 가능한 위치에 복사한 뒤 실행한다.
+10월 수정 판정은 기준을 다듬기 전에 처음 적용한 결과(엄격한 종합 성공 33/50)도 다시 계산해 확인한다. 검색 구성의 대응 비교도 다시 만들어 정본과 바이트 단위로 비교한다. 이때 Semantic과 Hybrid의 적중 지표 차이가 Q005나 Q024 한 문항에서만 생기는지와, BM25와 비교한 구간 12개가 모두 0보다 큰지도 확인한다. 검증 결과는 `verification/`의 `deterministic-verification.json`, `d11-verification.json`, `paired-retrieval-verification.json`에 저장된다. 자료를 읽기 전용으로 받았다면 쓰기 가능한 위치에 복사한 뒤 실행한다.
 
 ## 디렉터리 구성
 
@@ -33,6 +33,7 @@ python -I -B reproducibility/verify.py
 - `audit-revised.py`: 별도 집계 구현과 26개 합성 경계 검사
 - `verify.py`: 입력 검사, 재생성, 정본 비교와 별도 집계를 9월과 10월 수정 판정에 차례로 실행하는 진입점
 - `d11/`: 10월 수정 판정의 변경 명세, 빌더, 정본과 1차 적용 기록. 자세한 내용은 [`d11/README.md`](d11/README.md)에 있다
+- `paired-retrieval/`: 10월 수정 판정의 qrel로 세 검색 구성을 문항별로 짝지어 비교한 결과. 자세한 내용은 [`paired-retrieval/README.md`](paired-retrieval/README.md)에 있다
 
 응답 생성 코드의 공개 스냅샷은 `dc9d7aee7d019a94b5369ee3dfdc675ba17ba2ba`이고, 평가 자료와 계산 코드의 공개 스냅샷은 `b4d8cb36fb286b5ffe5045483ee5784a724291a6`이다.
 
