@@ -2,10 +2,11 @@
 """Offline deterministic reaggregation verification; Python 3.11+ standard library.
 
 This verifies source bytes, adopted-label regeneration, independent aggregation and
-synthetic implementation boundaries for the September revision and for the October
-revision built on it, plus retrieval sensitivity for the September revision and the
-question-level paired comparison of retrieval configurations under the October revision. It is NOT
-independent human judgment validation and does not regenerate retrieval or model responses.
+synthetic implementation boundaries for the September revision, for the October
+revision built on it and for the November correction of two October response labels,
+plus retrieval sensitivity for the September revision and the question-level paired
+comparison of retrieval configurations under the October revision. It is NOT independent
+human judgment validation and does not regenerate retrieval or model responses.
 """
 from __future__ import annotations
 import copy,csv,hashlib,json,math,subprocess,sys,tempfile,shutil
@@ -13,6 +14,7 @@ from pathlib import Path
 from typing import Any
 HERE=Path(__file__).resolve().parent
 D11=HERE/'d11'
+D10=HERE/'d10'
 PAIRS=HERE/'paired-retrieval'
 
 def read_json(p:Path)->Any:return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -65,6 +67,42 @@ def verify_d11()->dict[str,Any]:
     return {'strict':audit['strict_success']['all_50']['success'],'strict_without_Q035':audit['strict_success']['exclude_Q035']['success'],
             'exact':audit['exact_behavior_matches'],'binary':audit['answer_vs_abstain_matches'],'synthetic_checks':audit['boundary_checks_passed'],
             'label_byte_checks':len(equal),'first_application_strict':first_counts[0]}
+def verify_d10()->dict[str,Any]:
+    subprocess.run([sys.executable,'-I','-B',str(D10/'build-d10.py')],check=True)
+    names=['exp07-judgments-d10.json']
+    equal={n:(D10/'canonical'/n).read_bytes()==(D10/'recomputed'/n).read_bytes() for n in names}
+    assert all(equal.values()),equal
+    rebuilt=read_json(D10/'recomputed/reaggregation.json');original=read_json(D10/'canonical/reaggregation.json')
+    keys=['revision_id','response_changes','response_results','temporal_policy_range']
+    equality={k:rebuilt[k]==original[k] for k in keys}
+    assert all(equality.values()),equality
+    with tempfile.TemporaryDirectory(prefix='campus-copilot-d10-') as d:
+        # The November correction changes two response labels only; questions, pages and chunks stay October's.
+        root=Path(d)/'snapshot';shutil.copytree(HERE/'source',root)
+        for n in ['question_judgments_v4-d11.csv','gold_pages_v4-d11.csv']:shutil.copy2(D11/'recomputed'/n,root/'eval'/n.replace('-d11',''))
+        shutil.copy2(HERE/'recomputed/gold_evidence_v4-revised.csv',root/'eval/gold_evidence_v4.csv')
+        shutil.copy2(D10/'recomputed/exp07-judgments-d10.json',root/'eval/exp07-judgments.json')
+        audit_path=Path(d)/'audit.json'
+        subprocess.run([sys.executable,'-I','-B',str(HERE/'audit-revised.py'),'--repo',str(root),'--output',str(audit_path),
+                        '--expected-strict','33','32','--expected-deployable','41'],check=True)
+        audit=read_json(audit_path)
+    d10=rebuilt['response_results']['all_50']['d10']
+    assert (audit['exact_behavior_matches'],audit['answer_vs_abstain_matches'])==(38,42)
+    assert audit['strict_success']['all_50']['ids']==d10['strict_success_ids'] and audit['failure_sets']['policy_only']==['Q005']
+    assert sorted(audit['failure_sets']['grounding'])==['Q002','Q016','Q031','Q041'],audit['failure_sets']['grounding']
+    october=read_json(D11/'recomputed/reaggregation.json')
+    for f,v in october['retrieval_results'].items():
+        assert audit['retrieval'][f.split('-')[1]]['all_50']==v['all_50']['d11'],f
+    changes=[(c['question_id'],c['field'],c['before'],c['after']) for c in rebuilt['response_changes']]
+    assert changes==[('Q020','source_display','incorrect','complete'),('Q033','source_display','incorrect','complete')],changes
+    summary={'revision_id':rebuilt['revision_id'],'base_revision_id':rebuilt['base_revision_id'],'judgment_files_byte_identical':equal,
+             'calculations_equal_excluding_provenance':equality,'response_changes':rebuilt['response_changes'],'audit':audit,
+             'temporal_policy_range':rebuilt['temporal_policy_range'],
+             'limits':'The November correction changes two source-display labels of the October revision after the author saw an independent rater\'s judgments; agreement with that rater is reported against the uncorrected labels in the manuscript. These checks establish that the published labels and aggregation agree; they do not validate the labels or measure inter-rater reliability.'}
+    (HERE.parent/'verification/d10-verification.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    return {'strict':audit['strict_success']['all_50']['success'],'strict_without_Q035':audit['strict_success']['exclude_Q035']['success'],
+            'exact':audit['exact_behavior_matches'],'binary':audit['answer_vs_abstain_matches'],'synthetic_checks':audit['boundary_checks_passed'],
+            'judgment_byte_checks':len(equal)}
 def verify_pairs()->dict[str,Any]:
     subprocess.run([sys.executable,'-I','-B',str(PAIRS/'build-paired-retrieval.py')],check=True)
     names=['per-question-scores.csv','paired-comparison.json','README.md']
@@ -171,6 +209,7 @@ def main()->None:
     target=HERE.parent/'verification/deterministic-verification.json';target.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({'verification':'passed','label_byte_checks':len(equal),'synthetic_checks':audit['boundary_checks_passed'],'strict':30,'exact':36,'binary':40,'initial_sensitivity':max_initial,'dedup_sensitivity':max_dup},ensure_ascii=False))
     print(json.dumps({'d11_verification':'passed',**verify_d11()},ensure_ascii=False))
+    print(json.dumps({'d10_verification':'passed',**verify_d10()},ensure_ascii=False))
     print(json.dumps({'paired_retrieval_verification':'passed',**verify_pairs()},ensure_ascii=False))
 if __name__=='__main__':
     try:main()

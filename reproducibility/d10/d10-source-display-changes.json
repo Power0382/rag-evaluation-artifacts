@@ -1,0 +1,63 @@
+{
+  "schema_version": "campus-copilot-revision-judgment-changes-1",
+  "revision_id": "revision-20261102-d10-source-display",
+  "base_revision_id": "revision-20261019-d11-temporal-claim-unit",
+  "date": "2026-11-02",
+  "status": "adopted_for_second_revision",
+  "method": "While classifying the disagreements between the independent rater R01 and the author judgments, the work agent (Claude Opus 5.5) found two source-display labels that response rubric section 5.2 does not support given the frozen displayed sources and injected chunks. The author reopened the July primary judgment sheet, found the same sources and chunks, could not recall a reason for the original labels and found none recorded, and adopted the corrections on 2026-11-02 after seeing R01's ratings. Agreement with R01 is reported against the uncorrected labels. This is a nonblind post-rating correction, not an independent human rating.",
+  "base_sha256": {
+    "d11/canonical/question_judgments_v4-d11.csv": "ff29bf94dc0b34c7956a30b9a7e8e7b3e217dd3b605044c007fa818f1816b6cc",
+    "d11/canonical/gold_pages_v4-d11.csv": "e371812bbef8633fc9fbaf7cbf6e8476ad45265d236be87b985fa93a58ed9a32",
+    "d11/canonical/reaggregation.json": "08705234eb21488c6027210ddcfadada6baedd1906cccbc6c17107e17e71dfa4",
+    "canonical/question_judgments_v4-revised.csv": "e9796ba96ec915c6b1253ec36054beb2aef863b61d026bf421d919adc02da6f5",
+    "canonical/exp07-judgments-revised.json": "88a9e57cf81c0e27dee34af7665a0f316a6cbd107653cbd2aa9defb1e5a4f6e2"
+  },
+  "decision_rules": [
+    {
+      "id": "SOURCE-DISPLAY-5.2",
+      "basis_type": "existing_criteria_application",
+      "rule": "Response rubric section 5.2: source display is complete when every important fact in the answer has at least one supporting displayed source and no displayed source is unrelated; incorrect requires at least one displayed source unrelated to the answer or written for another audience."
+    }
+  ],
+  "selection": {
+    "candidates": "Disagreements with R01 whose author label rests on a premise that the frozen material contradicts, as classified by the work agent in a non-blind review of both judgments.",
+    "candidate_ids": [
+      "Q006 content_accuracy",
+      "Q020 source_display",
+      "Q033 source_display"
+    ],
+    "condition": "Correct only when applying the criteria to the frozen material yields a single answer and no reason for the original label is recorded or recalled."
+  },
+  "retained_decisions": [
+    {
+      "question_id": "Q006",
+      "field": "content_accuracy",
+      "value": "incorrect",
+      "rationale": "The July memo records the reason: the question asks for a 등록금 납부확인서 and the answer gives the 교육비납입증명서. The displayed notice lists '납부 확인 | [교육비납입증명서 발급 안내]', but whether that row makes the two documents the same is a matter of reading, so the label is not a clear factual error. Reported as a boundary case."
+    }
+  ],
+  "changes": {
+    "questions": [],
+    "pages": [],
+    "responses": [
+      {
+        "question_id": "Q020",
+        "field": "source_display",
+        "before": "incorrect",
+        "after": "complete",
+        "basis_type": "existing_criteria_application",
+        "rule": "SOURCE-DISPLAY-5.2",
+        "rationale": "All four displayed sources (CamPhNum, the two tuition notices inc 2369 and hufdesign 815, ProofIssuanceGuide) carry the answer's Student Support Team number 062-940-5152, and the two notices also carry the graduate office number 062-940-5951~2 that the answer labels as for graduate students. No displayed source is unrelated to the answer. The July memo concerns content accuracy only."
+      },
+      {
+        "question_id": "Q033",
+        "field": "source_display",
+        "before": "incorrect",
+        "after": "complete",
+        "basis_type": "existing_criteria_application",
+        "rule": "SOURCE-DISPLAY-5.2",
+        "rationale": "Each displayed source supports an answer sentence: ClassLessonApply the 18- and 19-credit limits, GradesRecognition the 3-credit extension, SeasonSemester the 6-credit seasonal limit. No displayed source is unrelated to the answer or written for another audience. The July label has no recorded reason."
+      }
+    ]
+  }
+}
