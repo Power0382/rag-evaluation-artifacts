@@ -4,9 +4,10 @@
 This verifies source bytes, adopted-label regeneration, independent aggregation and
 synthetic implementation boundaries for the September revision, for the October
 revision built on it and for the November correction of two October response labels,
-plus retrieval sensitivity for the September revision and the question-level paired
-comparison of retrieval configurations under the October revision. It is NOT independent
-human judgment validation and does not regenerate retrieval or model responses.
+plus retrieval sensitivity for the September revision, the question-level paired
+comparison of retrieval configurations under the October revision and the agreement with
+one independent rater's published labels. It is NOT independent human judgment validation
+and does not regenerate retrieval or model responses.
 """
 from __future__ import annotations
 import copy,csv,hashlib,json,math,subprocess,sys,tempfile,shutil
@@ -16,6 +17,7 @@ HERE=Path(__file__).resolve().parent
 D11=HERE/'d11'
 D10=HERE/'d10'
 PAIRS=HERE/'paired-retrieval'
+RATING=D10/'independent-rating'
 
 def read_json(p:Path)->Any:return json.loads(p.read_text(encoding='utf-8-sig'))
 def read_csv(p:Path)->list[dict[str,str]]:
@@ -103,6 +105,27 @@ def verify_d10()->dict[str,Any]:
     return {'strict':audit['strict_success']['all_50']['success'],'strict_without_Q035':audit['strict_success']['exclude_Q035']['success'],
             'exact':audit['exact_behavior_matches'],'binary':audit['answer_vs_abstain_matches'],'synthetic_checks':audit['boundary_checks_passed'],
             'judgment_byte_checks':len(equal)}
+def verify_rating()->dict[str,Any]:
+    subprocess.run([sys.executable,'-I','-B',str(RATING/'build-agreement.py')],check=True)
+    equal=(RATING/'canonical/agreement.json').read_bytes()==(RATING/'recomputed/agreement.json').read_bytes()
+    assert equal
+    result=read_json(RATING/'recomputed/agreement.json');agree=result['agreement']
+    # The manuscript's Table 7 and the strict-success combinations in section 5.5.
+    reported={k:(agree[k]['matches'],agree[k]['N'],agree[k]['cohen_kappa'],agree[k]['kappa_interpreted']) for k in agree}
+    assert reported=={'expected_behavior':(35,50,0.458092,True),'actual_behavior':(40,50,0.632893,True),
+                      'abstention_notice_both_abstain':(6,8,0.0,False),'content_accuracy':(27,42,0.188144,True),
+                      'claim_support':(32,42,0.106383,False),'source_display':(33,42,0.035714,False),
+                      'temporal_applied_or_not':(30,42,0.428571,True),'temporal_validity_both_applied':(2,11,0.019802,True),
+                      'audience_scope':(38,42,-0.037037,False),'privacy':(50,50,None,False)},reported
+    strict={k:v['all_50']['success'] for k,v in result['strict_success'].items()}
+    assert strict=={'author_expected_author_responses':33,'rater_expected_author_responses':28,
+                    'author_expected_rater_responses':18,'rater_expected_rater_responses':18},strict
+    summary={'agreement_baseline':result['agreement_baseline'],'combination_baseline':result['combination_baseline'],
+             'file_byte_identical':equal,'agreement':{k:{'matches':v[0],'N':v[1],'cohen_kappa':v[2],'kappa_interpreted':v[3]} for k,v in reported.items()},
+             'strict_success_all_50':strict,
+             'limits':'Agreement with one independent rater whose labels are published without rationales; reliability among independent raters is not estimated.'}
+    (HERE.parent/'verification/d10-rating-verification.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
+    return {'agreement_file_byte_checks':1,'expected_behavior':'35/50','actual_behavior':'40/50','strict_rater_responses':'18/50'}
 def verify_pairs()->dict[str,Any]:
     subprocess.run([sys.executable,'-I','-B',str(PAIRS/'build-paired-retrieval.py')],check=True)
     names=['per-question-scores.csv','paired-comparison.json','README.md']
@@ -210,6 +233,7 @@ def main()->None:
     print(json.dumps({'verification':'passed','label_byte_checks':len(equal),'synthetic_checks':audit['boundary_checks_passed'],'strict':30,'exact':36,'binary':40,'initial_sensitivity':max_initial,'dedup_sensitivity':max_dup},ensure_ascii=False))
     print(json.dumps({'d11_verification':'passed',**verify_d11()},ensure_ascii=False))
     print(json.dumps({'d10_verification':'passed',**verify_d10()},ensure_ascii=False))
+    print(json.dumps({'d10_rating_verification':'passed',**verify_rating()},ensure_ascii=False))
     print(json.dumps({'paired_retrieval_verification':'passed',**verify_pairs()},ensure_ascii=False))
 if __name__=='__main__':
     try:main()

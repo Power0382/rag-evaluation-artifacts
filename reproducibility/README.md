@@ -10,7 +10,7 @@
 python -I -B reproducibility/verify.py
 ```
 
-명령을 실행하면 `recomputed/`, `d11/recomputed/`, `d10/recomputed/`와 `paired-retrieval/recomputed/`가 다시 생성되며, 결과는 다음과 같아야 한다.
+명령을 실행하면 `recomputed/`, `d11/recomputed/`, `d10/recomputed/`, `d10/independent-rating/recomputed/`와 `paired-retrieval/recomputed/`가 다시 생성되며, 결과는 다음과 같아야 한다.
 
 | 항목 | 9월 수정 판정 | 10월 수정 판정 | 11월 수정 판정 |
 | --- | ---: | ---: | ---: |
@@ -21,7 +21,7 @@ python -I -B reproducibility/verify.py
 | 판정 파일 바이트 비교 | 4/4 | 2/2 | 1/1 |
 | 합성 경계 검사 | 26/26 | 26/26 | 26/26 |
 
-10월 수정 판정은 기준을 다듬기 전에 처음 적용한 결과(엄격한 종합 성공 33/50)도 다시 계산해 확인한다. 검색 구성의 대응 비교도 다시 만들어 정본과 바이트 단위로 비교한다. 이때 Semantic과 Hybrid의 적중 지표 차이가 Q005나 Q024 한 문항에서만 생기는지와, BM25와 비교한 구간 12개가 모두 0보다 큰지도 확인한다. 검증 결과는 `verification/`의 `deterministic-verification.json`, `d11-verification.json`, `d10-verification.json`, `paired-retrieval-verification.json`에 저장된다. 자료를 읽기 전용으로 받았다면 쓰기 가능한 위치에 복사한 뒤 실행한다.
+10월 수정 판정은 기준을 다듬기 전에 처음 적용한 결과(엄격한 종합 성공 33/50)도 다시 계산해 확인한다. 독립 평가자의 판정값으로는 논문 Table 7의 일치도와 엄격한 종합 성공 조합(33/50, 28/50, 18/50, 18/50)을 다시 계산한다. 검색 구성의 대응 비교도 다시 만들어 정본과 바이트 단위로 비교한다. 이때 Semantic과 Hybrid의 적중 지표 차이가 Q005나 Q024 한 문항에서만 생기는지와, BM25와 비교한 구간 12개가 모두 0보다 큰지도 확인한다. 검증 결과는 `verification/`의 `deterministic-verification.json`, `d11-verification.json`, `d10-verification.json`, `d10-rating-verification.json`, `paired-retrieval-verification.json`에 저장된다. 자료를 읽기 전용으로 받았다면 쓰기 가능한 위치에 복사한 뒤 실행한다.
 
 ## 디렉터리 구성
 
@@ -34,6 +34,7 @@ python -I -B reproducibility/verify.py
 - `verify.py`: 입력 검사, 재생성, 정본 비교와 별도 집계를 9월, 10월, 11월 수정 판정에 차례로 실행하는 진입점
 - `d11/`: 10월 수정 판정의 변경 명세, 빌더, 정본과 1차 적용 기록. 자세한 내용은 [`d11/README.md`](d11/README.md)에 있다
 - `d10/`: 11월 수정 판정의 변경 명세, 빌더와 정본. 자세한 내용은 [`d10/README.md`](d10/README.md)에 있다
+- `d10/independent-rating/`: 독립 평가자의 판정값과 일치도 계산. 자세한 내용은 [`d10/independent-rating/README.md`](d10/independent-rating/README.md)에 있다
 - `paired-retrieval/`: 10월 수정 판정의 qrel로 세 검색 구성을 문항별로 짝지어 비교한 결과. 자세한 내용은 [`paired-retrieval/README.md`](paired-retrieval/README.md)에 있다
 
 응답 생성 코드의 공개 스냅샷은 `dc9d7aee7d019a94b5369ee3dfdc675ba17ba2ba`이고, 평가 자료와 계산 코드의 공개 스냅샷은 `b4d8cb36fb286b5ffe5045483ee5784a724291a6`이다.
@@ -42,7 +43,7 @@ python -I -B reproducibility/verify.py
 
 먼저 공개 입력의 SHA-256과 채택한 변경이 제대로 적용됐는지 검사한다. 이어 9월, 10월, 11월 수정 판정의 판정 파일을 정본과 바이트 단위로 비교하고, 50문항과 49문항의 검색·응답 결과를 다시 집계한다. 경계 규칙은 세 판정마다 26개 합성 사례로 확인한다. 실행 시각과 임시 경로처럼 결과에 영향을 주지 않는 환경 메타데이터는 정본 비교에서 제외한다.
 
-이 검증은 판정 자료와 계산 코드가 서로 맞는지만 확인한다. 판정 자체의 타당성과 평가자 간 신뢰도는 측정하지 않는다. 검색·응답을 새로 생성하거나 원문 코퍼스를 복원하지 않았다. 독립 평가자 한 명의 판정과 저자 판정의 비교는 논문에 보고했고, 평가자의 판정은 이 저장소에 넣지 않았다. 이 명령은 판정을 새로 하지 않고, 공개한 판정을 다시 집계한다.
+이 검증은 판정 자료와 계산 코드가 서로 맞는지만 확인한다. 판정 자체의 타당성과 평가자 간 신뢰도는 측정하지 않는다. 검색·응답을 새로 생성하거나 원문 코퍼스를 복원하지 않았다. 독립 평가자 한 명의 판정값은 평가자의 동의를 받아 판정 이유와 메모 없이 `d10/independent-rating/`에 넣었다. 이 명령은 판정을 새로 하지 않고, 공개한 판정을 다시 집계한다.
 
 ## 판정 버전
 

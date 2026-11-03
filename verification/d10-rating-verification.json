@@ -1,0 +1,74 @@
+{
+  "agreement_baseline": "revision-20261019-d11-temporal-claim-unit",
+  "combination_baseline": "revision-20261102-d10-source-display",
+  "file_byte_identical": true,
+  "agreement": {
+    "expected_behavior": {
+      "matches": 35,
+      "N": 50,
+      "cohen_kappa": 0.458092,
+      "kappa_interpreted": true
+    },
+    "actual_behavior": {
+      "matches": 40,
+      "N": 50,
+      "cohen_kappa": 0.632893,
+      "kappa_interpreted": true
+    },
+    "abstention_notice_both_abstain": {
+      "matches": 6,
+      "N": 8,
+      "cohen_kappa": 0.0,
+      "kappa_interpreted": false
+    },
+    "content_accuracy": {
+      "matches": 27,
+      "N": 42,
+      "cohen_kappa": 0.188144,
+      "kappa_interpreted": true
+    },
+    "claim_support": {
+      "matches": 32,
+      "N": 42,
+      "cohen_kappa": 0.106383,
+      "kappa_interpreted": false
+    },
+    "source_display": {
+      "matches": 33,
+      "N": 42,
+      "cohen_kappa": 0.035714,
+      "kappa_interpreted": false
+    },
+    "temporal_applied_or_not": {
+      "matches": 30,
+      "N": 42,
+      "cohen_kappa": 0.428571,
+      "kappa_interpreted": true
+    },
+    "temporal_validity_both_applied": {
+      "matches": 2,
+      "N": 11,
+      "cohen_kappa": 0.019802,
+      "kappa_interpreted": true
+    },
+    "audience_scope": {
+      "matches": 38,
+      "N": 42,
+      "cohen_kappa": -0.037037,
+      "kappa_interpreted": false
+    },
+    "privacy": {
+      "matches": 50,
+      "N": 50,
+      "cohen_kappa": null,
+      "kappa_interpreted": false
+    }
+  },
+  "strict_success_all_50": {
+    "author_expected_author_responses": 33,
+    "rater_expected_author_responses": 28,
+    "author_expected_rater_responses": 18,
+    "rater_expected_rater_responses": 18
+  },
+  "limits": "Agreement with one independent rater whose labels are published without rationales; reliability among independent raters is not estimated."
+}

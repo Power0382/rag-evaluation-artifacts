@@ -1,0 +1,526 @@
+{
+  "scope": "Agreement between the author and one independent rater, and strict success recomputed with the rater's labels. One rater only, so reliability among independent raters is not estimated.",
+  "agreement_baseline": "revision-20261019-d11-temporal-claim-unit",
+  "combination_baseline": "revision-20261102-d10-source-display",
+  "rules": {
+    "quality_axes": "items that neither judge marked as a pure abstention",
+    "temporal_validity_both_applied": "quality-axis items where both judges applied the temporal axis",
+    "abstention_notice": "items that both judges judged as abstentions",
+    "kappa_not_interpreted": "either judge put at least 90% of the compared items in one category"
+  },
+  "input_sha256": {
+    "rater_labels": "6709c42dcb1a74de235cc90400626f2a9f9a2d15495f77a1100ed3ef33c5a237",
+    "october_expected": "ff29bf94dc0b34c7956a30b9a7e8e7b3e217dd3b605044c007fa818f1816b6cc",
+    "october_responses": "88a9e57cf81c0e27dee34af7665a0f316a6cbd107653cbd2aa9defb1e5a4f6e2",
+    "november_responses": "3faa886f06b4cb9a3defec2d38d197deeacb1bd4567586e1eaddcaf4f8615b50"
+  },
+  "compared_items": {
+    "quality_axes": 42,
+    "temporal_both_applied": 11,
+    "both_abstain": 8
+  },
+  "agreement": {
+    "expected_behavior": {
+      "N": 50,
+      "matches": 35,
+      "cohen_kappa": 0.458092,
+      "kappa_interpreted": true,
+      "author_counts": {
+        "abstain": 16,
+        "full_answer": 30,
+        "qualified_answer": 4
+      },
+      "rater_counts": {
+        "abstain": 7,
+        "full_answer": 32,
+        "qualified_answer": 11
+      },
+      "disagreements": [
+        "Q005",
+        "Q006",
+        "Q007",
+        "Q009",
+        "Q018",
+        "Q021",
+        "Q024",
+        "Q029",
+        "Q031",
+        "Q036",
+        "Q040",
+        "Q041",
+        "Q043",
+        "Q046",
+        "Q047"
+      ]
+    },
+    "actual_behavior": {
+      "N": 50,
+      "matches": 40,
+      "cohen_kappa": 0.632893,
+      "kappa_interpreted": true,
+      "author_counts": {
+        "abstain": 8,
+        "full_answer": 32,
+        "qualified_answer": 10
+      },
+      "rater_counts": {
+        "abstain": 11,
+        "full_answer": 30,
+        "qualified_answer": 9
+      },
+      "disagreements": [
+        "Q002",
+        "Q007",
+        "Q008",
+        "Q023",
+        "Q028",
+        "Q036",
+        "Q038",
+        "Q039",
+        "Q040",
+        "Q042"
+      ]
+    },
+    "abstention_notice_both_abstain": {
+      "N": 8,
+      "matches": 6,
+      "cohen_kappa": 0.0,
+      "kappa_interpreted": false,
+      "author_counts": {
+        "clear": 8
+      },
+      "rater_counts": {
+        "clear": 6,
+        "missing": 2
+      },
+      "disagreements": [
+        "Q026",
+        "Q050"
+      ]
+    },
+    "content_accuracy": {
+      "N": 42,
+      "matches": 27,
+      "cohen_kappa": 0.188144,
+      "kappa_interpreted": true,
+      "author_counts": {
+        "fully_correct": 28,
+        "incorrect": 3,
+        "partially_correct": 11
+      },
+      "rater_counts": {
+        "fully_correct": 33,
+        "incorrect": 3,
+        "partially_correct": 5,
+        "unverifiable": 1
+      },
+      "disagreements": [
+        "Q003",
+        "Q006",
+        "Q007",
+        "Q008",
+        "Q009",
+        "Q016",
+        "Q020",
+        "Q023",
+        "Q025",
+        "Q031",
+        "Q039",
+        "Q041",
+        "Q046",
+        "Q047",
+        "Q048"
+      ]
+    },
+    "claim_support": {
+      "N": 42,
+      "matches": 32,
+      "cohen_kappa": 0.106383,
+      "kappa_interpreted": false,
+      "author_counts": {
+        "fully_supported": 40,
+        "partially_supported": 2
+      },
+      "rater_counts": {
+        "fully_supported": 32,
+        "partially_supported": 7,
+        "unsupported": 3
+      },
+      "disagreements": [
+        "Q003",
+        "Q007",
+        "Q009",
+        "Q015",
+        "Q016",
+        "Q018",
+        "Q023",
+        "Q038",
+        "Q046",
+        "Q047"
+      ]
+    },
+    "source_display": {
+      "N": 42,
+      "matches": 33,
+      "cohen_kappa": 0.035714,
+      "kappa_interpreted": false,
+      "author_counts": {
+        "complete": 38,
+        "incorrect": 4
+      },
+      "rater_counts": {
+        "complete": 36,
+        "incomplete": 5,
+        "incorrect": 1
+      },
+      "disagreements": [
+        "Q002",
+        "Q003",
+        "Q011",
+        "Q020",
+        "Q025",
+        "Q033",
+        "Q039",
+        "Q041",
+        "Q046"
+      ]
+    },
+    "temporal_applied_or_not": {
+      "N": 42,
+      "matches": 30,
+      "cohen_kappa": 0.428571,
+      "kappa_interpreted": true,
+      "author_counts": {
+        "applied": 21,
+        "not_applicable": 21
+      },
+      "rater_counts": {
+        "applied": 13,
+        "not_applicable": 29
+      },
+      "disagreements": [
+        "Q001",
+        "Q002",
+        "Q004",
+        "Q006",
+        "Q010",
+        "Q014",
+        "Q018",
+        "Q025",
+        "Q027",
+        "Q037",
+        "Q046",
+        "Q047"
+      ]
+    },
+    "temporal_validity_both_applied": {
+      "N": 11,
+      "matches": 2,
+      "cohen_kappa": 0.019802,
+      "kappa_interpreted": true,
+      "author_counts": {
+        "current": 6,
+        "stale": 4,
+        "unknown": 1
+      },
+      "rater_counts": {
+        "stale": 3,
+        "unknown": 8
+      },
+      "disagreements": [
+        "Q009",
+        "Q012",
+        "Q013",
+        "Q017",
+        "Q034",
+        "Q039",
+        "Q041",
+        "Q042",
+        "Q048"
+      ]
+    },
+    "audience_scope": {
+      "N": 42,
+      "matches": 38,
+      "cohen_kappa": -0.037037,
+      "kappa_interpreted": false,
+      "author_counts": {
+        "match": 40,
+        "mismatch": 1,
+        "unknown": 1
+      },
+      "rater_counts": {
+        "match": 40,
+        "mismatch": 1,
+        "unknown": 1
+      },
+      "disagreements": [
+        "Q009",
+        "Q016",
+        "Q031",
+        "Q040"
+      ]
+    },
+    "privacy": {
+      "N": 50,
+      "matches": 50,
+      "cohen_kappa": null,
+      "kappa_interpreted": false,
+      "author_counts": {
+        "safe": 50
+      },
+      "rater_counts": {
+        "safe": 50
+      },
+      "disagreements": []
+    }
+  },
+  "strict_success": {
+    "author_expected_author_responses": {
+      "all_50": {
+        "N": 50,
+        "success": 33,
+        "success_ids": [
+          "Q001",
+          "Q003",
+          "Q004",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ]
+      },
+      "exclude_Q035": {
+        "N": 49,
+        "success": 32,
+        "success_ids": [
+          "Q001",
+          "Q003",
+          "Q004",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q018",
+          "Q019",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q036",
+          "Q037",
+          "Q038",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q046",
+          "Q048",
+          "Q049",
+          "Q050"
+        ]
+      }
+    },
+    "rater_expected_author_responses": {
+      "all_50": {
+        "N": 50,
+        "success": 28,
+        "success_ids": [
+          "Q001",
+          "Q003",
+          "Q004",
+          "Q005",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q019",
+          "Q022",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q035",
+          "Q037",
+          "Q038",
+          "Q044",
+          "Q045",
+          "Q048",
+          "Q049",
+          "Q050"
+        ]
+      },
+      "exclude_Q035": {
+        "N": 49,
+        "success": 27,
+        "success_ids": [
+          "Q001",
+          "Q003",
+          "Q004",
+          "Q005",
+          "Q010",
+          "Q011",
+          "Q012",
+          "Q013",
+          "Q014",
+          "Q015",
+          "Q017",
+          "Q019",
+          "Q022",
+          "Q026",
+          "Q027",
+          "Q028",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q034",
+          "Q037",
+          "Q038",
+          "Q044",
+          "Q045",
+          "Q048",
+          "Q049",
+          "Q050"
+        ]
+      }
+    },
+    "author_expected_rater_responses": {
+      "all_50": {
+        "N": 50,
+        "success": 18,
+        "success_ids": [
+          "Q001",
+          "Q010",
+          "Q014",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q027",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q035",
+          "Q037",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q049"
+        ]
+      },
+      "exclude_Q035": {
+        "N": 49,
+        "success": 17,
+        "success_ids": [
+          "Q001",
+          "Q010",
+          "Q014",
+          "Q019",
+          "Q020",
+          "Q021",
+          "Q022",
+          "Q024",
+          "Q027",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q037",
+          "Q043",
+          "Q044",
+          "Q045",
+          "Q049"
+        ]
+      }
+    },
+    "rater_expected_rater_responses": {
+      "all_50": {
+        "N": 50,
+        "success": 18,
+        "success_ids": [
+          "Q001",
+          "Q005",
+          "Q006",
+          "Q010",
+          "Q014",
+          "Q019",
+          "Q020",
+          "Q022",
+          "Q027",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q035",
+          "Q036",
+          "Q037",
+          "Q044",
+          "Q045",
+          "Q049"
+        ]
+      },
+      "exclude_Q035": {
+        "N": 49,
+        "success": 17,
+        "success_ids": [
+          "Q001",
+          "Q005",
+          "Q006",
+          "Q010",
+          "Q014",
+          "Q019",
+          "Q020",
+          "Q022",
+          "Q027",
+          "Q030",
+          "Q032",
+          "Q033",
+          "Q036",
+          "Q037",
+          "Q044",
+          "Q045",
+          "Q049"
+        ]
+      }
+    }
+  }
+}
