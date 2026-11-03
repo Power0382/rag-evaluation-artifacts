@@ -5,7 +5,7 @@
 
 ## 구성
 
-- `build-paired-retrieval.py`: 문항별 점수, 평균 차이, 부트스트랩 구간과 정확 검정을 계산하는 코드
+- `build-paired-retrieval.py`: 문항별 점수, 평균 차이, 부트스트랩 구간, 정확 검정과 그 p값의 Holm 보정을 계산하는 코드
 - `canonical/`: 2차 수정본에 사용한 결과. 결과 표와 읽는 법은 [`canonical/README.md`](canonical/README.md)에 있다
 - `recomputed/`: 검증 명령으로 다시 만든 결과
 

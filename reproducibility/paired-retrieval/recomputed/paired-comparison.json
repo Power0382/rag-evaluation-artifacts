@@ -1,19 +1,20 @@
 {
   "schema_version": "campus-copilot-paired-retrieval-1",
   "revision_id": "revision-20261019-d11-temporal-claim-unit",
-  "scope": "Question-level paired comparison of the three frozen Best Bets-off retrieval outputs on the October revision qrel (D11). The intervals describe resampling uncertainty within the fixed, development-exposed question set and are not corrected for multiple comparisons.",
+  "scope": "Question-level paired comparison of the three frozen Best Bets-off retrieval outputs on the October revision qrel (D11). The intervals describe resampling uncertainty within the fixed, development-exposed question set. The exact test p values are also Holm-adjusted over the 18 comparisons of each variant; the intervals are not adjusted.",
   "method": {
     "per_question_scores": "eval.score_v4.score_retrieval_rows called with one question at a time",
     "difference": "first configuration minus second configuration, per question",
     "interval": "percentile bootstrap over questions, 10000 resamples, Python random.Random seed 20261019",
-    "test": "two-sided exact sign test on questions where the two configurations differ (equal to the exact McNemar test for hit metrics)"
+    "test": "two-sided exact sign test on questions where the two configurations differ (equal to the exact McNemar test for hit metrics)",
+    "multiple_comparisons": "Holm step-down adjustment of the exact test p values over the 18 comparisons of each variant; bootstrap intervals are not adjusted"
   },
   "configurations": {
     "bm25": "BM25-only",
     "semantic": "Semantic-only",
     "hybrid": "Hybrid"
   },
-  "builder_sha256": "f5880dd9db46caaee0e020e7e77e46b348cd871a65ff3dae89f0fd2c345e2ef6",
+  "builder_sha256": "b5729d8f66fd260fe6aa5661f14c500a435b86670704f91ba4a9045894dec33c",
   "input_sha256": {
     "eval/retrieval-frozen-public/retrieval-bm25-20260712-public.jsonl": "7f16e8c59a390b3d1ef825084fbf2da6507f98ea2542b493c1233d8b4c09ab6e",
     "eval/retrieval-frozen-public/retrieval-semantic-20260712-public.jsonl": "db793690d221b8f401d74bb530b771f01c315eff5a344deac9ae8737224ecdd8",
@@ -44,6 +45,7 @@
         "tie": 44,
         "second_better": 1,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [],
         "second_better_ids": [
           "Q005"
@@ -69,6 +71,7 @@
         "tie": 44,
         "second_better": 0,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [
           "Q024"
         ],
@@ -94,6 +97,7 @@
         "tie": 6,
         "second_better": 11,
         "exact_sign_test_p": 0.009475,
+        "holm_adjusted_p": 0.056852,
         "first_better_ids": [
           "Q002",
           "Q003",
@@ -158,6 +162,7 @@
         "tie": 18,
         "second_better": 6,
         "exact_sign_test_p": 0.03469,
+        "holm_adjusted_p": 0.173448,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -206,6 +211,7 @@
         "tie": 37,
         "second_better": 1,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [],
         "second_better_ids": [
           "Q005"
@@ -231,6 +237,7 @@
         "tie": 37,
         "second_better": 0,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [
           "Q024"
         ],
@@ -256,6 +263,7 @@
         "tie": 27,
         "second_better": 1,
         "exact_sign_test_p": 0.000145,
+        "holm_adjusted_p": 0.001305,
         "first_better_ids": [
           "Q001",
           "Q009",
@@ -299,6 +307,7 @@
         "tie": 27,
         "second_better": 0,
         "exact_sign_test_p": 8e-06,
+        "holm_adjusted_p": 0.000114,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -341,6 +350,7 @@
         "tie": 0,
         "second_better": 6,
         "exact_sign_test_p": 1e-06,
+        "holm_adjusted_p": 9e-06,
         "first_better_ids": [
           "Q001",
           "Q002",
@@ -411,6 +421,7 @@
         "tie": 7,
         "second_better": 5,
         "exact_sign_test_p": 3.9e-05,
+        "holm_adjusted_p": 0.000424,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -470,6 +481,7 @@
         "tie": 20,
         "second_better": 1,
         "exact_sign_test_p": 0.000145,
+        "holm_adjusted_p": 0.001305,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -513,6 +525,7 @@
         "tie": 24,
         "second_better": 0,
         "exact_sign_test_p": 0.000122,
+        "holm_adjusted_p": 0.001221,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -551,6 +564,7 @@
         "tie": 28,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q009",
@@ -592,6 +606,7 @@
         "tie": 28,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -633,6 +648,7 @@
         "tie": 6,
         "second_better": 1,
         "exact_sign_test_p": 0.0,
+        "holm_adjusted_p": 0.0,
         "first_better_ids": [
           "Q001",
           "Q002",
@@ -697,6 +713,7 @@
         "tie": 10,
         "second_better": 3,
         "exact_sign_test_p": 5e-06,
+        "holm_adjusted_p": 7.4e-05,
         "first_better_ids": [
           "Q001",
           "Q004",
@@ -753,6 +770,7 @@
         "tie": 21,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -794,6 +812,7 @@
         "tie": 25,
         "second_better": 0,
         "exact_sign_test_p": 0.000244,
+        "holm_adjusted_p": 0.001709,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -833,6 +852,7 @@
         "tie": 43,
         "second_better": 1,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [],
         "second_better_ids": [
           "Q005"
@@ -858,6 +878,7 @@
         "tie": 43,
         "second_better": 0,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [
           "Q024"
         ],
@@ -883,6 +904,7 @@
         "tie": 6,
         "second_better": 11,
         "exact_sign_test_p": 0.013853,
+        "holm_adjusted_p": 0.083118,
         "first_better_ids": [
           "Q002",
           "Q003",
@@ -946,6 +968,7 @@
         "tie": 17,
         "second_better": 6,
         "exact_sign_test_p": 0.03469,
+        "holm_adjusted_p": 0.173448,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -994,6 +1017,7 @@
         "tie": 36,
         "second_better": 1,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [],
         "second_better_ids": [
           "Q005"
@@ -1019,6 +1043,7 @@
         "tie": 36,
         "second_better": 0,
         "exact_sign_test_p": 1.0,
+        "holm_adjusted_p": 1.0,
         "first_better_ids": [
           "Q024"
         ],
@@ -1044,6 +1069,7 @@
         "tie": 26,
         "second_better": 1,
         "exact_sign_test_p": 0.000145,
+        "holm_adjusted_p": 0.001305,
         "first_better_ids": [
           "Q001",
           "Q009",
@@ -1087,6 +1113,7 @@
         "tie": 26,
         "second_better": 0,
         "exact_sign_test_p": 8e-06,
+        "holm_adjusted_p": 0.000114,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -1129,6 +1156,7 @@
         "tie": 0,
         "second_better": 6,
         "exact_sign_test_p": 1e-06,
+        "holm_adjusted_p": 1.6e-05,
         "first_better_ids": [
           "Q001",
           "Q002",
@@ -1198,6 +1226,7 @@
         "tie": 6,
         "second_better": 5,
         "exact_sign_test_p": 3.9e-05,
+        "holm_adjusted_p": 0.000424,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -1257,6 +1286,7 @@
         "tie": 19,
         "second_better": 1,
         "exact_sign_test_p": 0.000145,
+        "holm_adjusted_p": 0.001305,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -1300,6 +1330,7 @@
         "tie": 23,
         "second_better": 0,
         "exact_sign_test_p": 0.000122,
+        "holm_adjusted_p": 0.001221,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -1338,6 +1369,7 @@
         "tie": 27,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q009",
@@ -1379,6 +1411,7 @@
         "tie": 27,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q006",
@@ -1420,6 +1453,7 @@
         "tie": 5,
         "second_better": 1,
         "exact_sign_test_p": 0.0,
+        "holm_adjusted_p": 0.0,
         "first_better_ids": [
           "Q001",
           "Q002",
@@ -1484,6 +1518,7 @@
         "tie": 9,
         "second_better": 3,
         "exact_sign_test_p": 5e-06,
+        "holm_adjusted_p": 7.4e-05,
         "first_better_ids": [
           "Q001",
           "Q004",
@@ -1540,6 +1575,7 @@
         "tie": 20,
         "second_better": 0,
         "exact_sign_test_p": 1.5e-05,
+        "holm_adjusted_p": 0.000214,
         "first_better_ids": [
           "Q001",
           "Q003",
@@ -1581,6 +1617,7 @@
         "tie": 24,
         "second_better": 0,
         "exact_sign_test_p": 0.000244,
+        "holm_adjusted_p": 0.001709,
         "first_better_ids": [
           "Q001",
           "Q006",

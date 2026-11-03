@@ -54,6 +54,17 @@ def exact_sign_test(wins: int, losses: int) -> float:
     return min(1.0, 2 * tail)
 
 
+def holm(p_values: list[float]) -> list[float]:
+    """Holm step-down adjusted p values, returned in the input order."""
+    m = len(p_values)
+    adjusted = [0.0] * m
+    running = 0.0
+    for rank, index in enumerate(sorted(range(m), key=lambda i: p_values[i])):
+        running = max(running, min(1.0, (m - rank) * p_values[index]))
+        adjusted[index] = running
+    return adjusted
+
+
 def bootstrap_interval(differences: list[float], rng: random.Random) -> list[float]:
     n = len(differences)
     means = sorted(sum(differences[rng.randrange(n)] for _ in range(n)) / n for _ in range(BOOTSTRAP_RESAMPLES))
@@ -117,12 +128,14 @@ def main() -> None:
                 if len(values) != reported[metric]["N"] or abs(sum(values) / len(values) - reported[metric]["value"]) > 1e-6:
                     raise AssertionError(f"Per-question scores do not reproduce {config} {variant} {metric}")
         comparisons[variant] = []
+        p_values = []
         for first, second in PAIRS:
             for metric in METRICS:
                 qids = sorted(q for q in per_question[first][metric] if q in included)
                 differences = [per_question[first][metric][q] - per_question[second][metric][q] for q in qids]
                 first_better = [q for q, d in zip(qids, differences) if d > TOLERANCE]
                 second_better = [q for q, d in zip(qids, differences) if d < -TOLERANCE]
+                p_values.append(exact_sign_test(len(first_better), len(second_better)))
                 comparisons[variant].append({
                     "pair": [first, second],
                     "metric": metric,
@@ -134,10 +147,14 @@ def main() -> None:
                     "first_better": len(first_better),
                     "tie": len(qids) - len(first_better) - len(second_better),
                     "second_better": len(second_better),
-                    "exact_sign_test_p": round(exact_sign_test(len(first_better), len(second_better)), 6),
+                    "exact_sign_test_p": round(p_values[-1], 6),
+                    "holm_adjusted_p": None,
                     "first_better_ids": first_better,
                     "second_better_ids": second_better,
                 })
+        # The 18 comparisons of a variant form one family; the bootstrap intervals stay unadjusted.
+        for item, adjusted in zip(comparisons[variant], holm(p_values)):
+            item["holm_adjusted_p"] = round(adjusted, 6)
 
     output.mkdir(parents=True, exist_ok=True)
     per_question_output = output / "per-question-scores.csv"
@@ -152,12 +169,13 @@ def main() -> None:
     report = {
         "schema_version": "campus-copilot-paired-retrieval-1",
         "revision_id": spec["revision_id"],
-        "scope": "Question-level paired comparison of the three frozen Best Bets-off retrieval outputs on the October revision qrel (D11). The intervals describe resampling uncertainty within the fixed, development-exposed question set and are not corrected for multiple comparisons.",
+        "scope": "Question-level paired comparison of the three frozen Best Bets-off retrieval outputs on the October revision qrel (D11). The intervals describe resampling uncertainty within the fixed, development-exposed question set. The exact test p values are also Holm-adjusted over the 18 comparisons of each variant; the intervals are not adjusted.",
         "method": {
             "per_question_scores": "eval.score_v4.score_retrieval_rows called with one question at a time",
             "difference": "first configuration minus second configuration, per question",
             "interval": f"percentile bootstrap over questions, {BOOTSTRAP_RESAMPLES} resamples, Python random.Random seed {BOOTSTRAP_SEED}",
             "test": "two-sided exact sign test on questions where the two configurations differ (equal to the exact McNemar test for hit metrics)",
+            "multiple_comparisons": "Holm step-down adjustment of the exact test p values over the 18 comparisons of each variant; bootstrap intervals are not adjusted",
         },
         "configurations": CONFIGS,
         "builder_sha256": digest(Path(__file__)),
@@ -175,30 +193,32 @@ def main() -> None:
         first, second = item["pair"]
         low, high = item["bootstrap_95_interval"]
         count = lambda n, ids: f"{n} ({', '.join(ids)})" if 0 < n <= 3 else str(n)
-        p_value = item["exact_sign_test_p"]
+        p_text = lambda value: "<0.001" if value < 0.001 else f"{value:.3f}"
         return (f"| {CONFIGS[first]} 대 {CONFIGS[second]} | `{item['metric']}` | {item['N']} | {item['mean_difference']:.3f} | "
                 f"{low:.3f} ~ {high:.3f} | {count(item['first_better'], item['first_better_ids'])} / {item['tie']} / "
-                f"{count(item['second_better'], item['second_better_ids'])} | {'<0.001' if p_value < 0.001 else f'{p_value:.3f}'} |")
+                f"{count(item['second_better'], item['second_better_ids'])} | {p_text(item['exact_sign_test_p'])} | "
+                f"{p_text(item['holm_adjusted_p'])} |")
 
     readme_output.write_text(
         f"""# 검색 구성의 문항별 대응 비교
 
 이 디렉터리에는 Best Bets(질문 의도별로 미리 지정한 문서를 앞에 넣는 기능)를 끈 세 검색 구성의 결과를 같은 질문끼리 짝지어 비교한 결과를 담았다.
 동결한 검색 출력을 10월 수정 판정의 qrel로 문항마다 채점한 뒤, 두 구성씩 문항별 점수 차이를 구했다.
-비교에 쓴 50문항은 시스템을 개발하는 동안에도 사용한 질문이므로, 이 결과로 새 질문에서의 성능 차이를 추정할 수 없다. 비교 18개에 다중 비교 보정은 적용하지 않았다.
+비교에 쓴 50문항은 시스템을 개발하는 동안에도 사용한 질문이므로, 이 결과로 새 질문에서의 성능 차이를 추정할 수 없다. 정확 검정의 p값은 비교 18개를 하나의 묶음으로 보고 Holm 방법으로도 보정했고, 구간은 보정하지 않았다.
 
 ## 50문항 결과
 
 차이는 앞 구성의 점수에서 뒤 구성의 점수를 뺀 문항별 차이의 평균이다.
 "높음 / 같음 / 낮음"은 앞 구성의 점수가 더 높은 문항, 같은 문항, 더 낮은 문항의 수이며, 한 문항에서 세 문항까지는 문항 번호를 함께 적었다.
 구간은 질문을 다시 뽑는 부트스트랩으로 구했고, 검정은 점수가 높은 문항과 낮은 문항의 수를 비교하는 양측 정확 부호 검정이다.
+"Holm p"는 이 p값을 비교 18개에 걸쳐 Holm 방법으로 보정한 값이다.
 
-| 비교 | 지표 | N | 평균 차이 | 95% 구간 | 높음 / 같음 / 낮음 | 정확 검정 p |
-| --- | --- | ---: | ---: | --- | --- | ---: |
+| 비교 | 지표 | N | 평균 차이 | 95% 구간 | 높음 / 같음 / 낮음 | 정확 검정 p | Holm p |
+| --- | --- | ---: | ---: | --- | --- | ---: | ---: |
 {chr(10).join(row(item) for item in comparisons['all_50'])}
 
-Semantic과 Hybrid의 적중 지표 차이는 각각 한 문항에서 생겼다. 두 nDCG 지표는 Semantic이 높은 문항이 더 많았다.
-Q035를 제외한 49문항의 결과는 `paired-comparison.json`의 `without_Q035`에 있다.
+Semantic과 Hybrid의 적중 지표 차이는 각각 한 문항에서 생겼다. 두 nDCG 지표는 Semantic이 높은 문항이 더 많았지만, Holm p는 0.05보다 컸다. Holm p가 0.05보다 작은 비교는 BM25-only와의 12개다.
+Q035를 제외한 49문항의 결과는 Holm p를 포함해 `paired-comparison.json`의 `without_Q035`에 있다.
 
 ## 파일
 

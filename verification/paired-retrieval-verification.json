@@ -54,5 +54,13 @@
     }
   },
   "comparisons_against_bm25_with_interval_above_zero": 12,
-  "limits": "Intervals and tests describe variation within the fixed, development-exposed questions and are not corrected for multiple comparisons."
+  "semantic_vs_hybrid_ndcg_holm_adjusted_p": {
+    "nDCG_support@5": 0.056852,
+    "nDCG_deployable@5": 0.173448
+  },
+  "comparisons_below_0.05_after_holm_all_against_bm25": {
+    "all_50": 12,
+    "without_Q035": 12
+  },
+  "limits": "Intervals and tests describe variation within the fixed, development-exposed questions. Exact test p values are Holm-adjusted over the 18 comparisons of each question set; intervals are not adjusted."
 }

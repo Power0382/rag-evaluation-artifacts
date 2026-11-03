@@ -141,13 +141,25 @@ def verify_pairs()->dict[str,Any]:
     assert ndcg=={'nDCG_support@5':(28,6,11,0.119293,[0.055584,0.182289]),'nDCG_deployable@5':(17,18,6,0.082404,[0.009225,0.157572])},ndcg
     above_bm25=[(pair[0],m) for (pair,m),r in rows.items() if pair[1]=='bm25' and r['bootstrap_95_interval'][0]>0]
     assert len(above_bm25)==12,above_bm25
+    # The manuscript reports that only the comparisons with BM25 stay below 0.05 after the Holm
+    # adjustment, in both question sets, and gives the two semantic-hybrid nDCG values.
+    holm_ndcg={m:sh(m)['holm_adjusted_p'] for m in ['nDCG_support@5','nDCG_deployable@5']}
+    assert holm_ndcg=={'nDCG_support@5':0.056852,'nDCG_deployable@5':0.173448},holm_ndcg
+    holm_below={}
+    for variant,items in read_json(PAIRS/'recomputed/paired-comparison.json')['comparisons'].items():
+        below=[(x['pair'][0],x['metric']) for x in items if x['holm_adjusted_p']<0.05]
+        assert len(below)==12 and all(x['pair'][1]=='bm25' for x in items if x['holm_adjusted_p']<0.05),(variant,below)
+        holm_below[variant]=len(below)
     summary={'revision_id':read_json(PAIRS/'recomputed/paired-comparison.json')['revision_id'],'files_byte_identical':equal,
              'semantic_vs_hybrid_hit_differences':{m:{'semantic_better':a,'hybrid_better':b} for m,(a,b) in single.items()},
              'semantic_vs_hybrid_ndcg':{m:{'semantic_better':v[0],'tie':v[1],'hybrid_better':v[2],'mean_difference':v[3],'bootstrap_95_interval':v[4]} for m,v in ndcg.items()},
              'comparisons_against_bm25_with_interval_above_zero':len(above_bm25),
-             'limits':'Intervals and tests describe variation within the fixed, development-exposed questions and are not corrected for multiple comparisons.'}
+             'semantic_vs_hybrid_ndcg_holm_adjusted_p':holm_ndcg,
+             'comparisons_below_0.05_after_holm_all_against_bm25':holm_below,
+             'limits':'Intervals and tests describe variation within the fixed, development-exposed questions. Exact test p values are Holm-adjusted over the 18 comparisons of each question set; intervals are not adjusted.'}
     (HERE.parent/'verification/paired-retrieval-verification.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
-    return {'paired_file_byte_checks':len(equal),'semantic_hybrid_hit_gaps':'Q005/Q024','bm25_intervals_above_zero':len(above_bm25)}
+    return {'paired_file_byte_checks':len(equal),'semantic_hybrid_hit_gaps':'Q005/Q024','bm25_intervals_above_zero':len(above_bm25),
+            'holm_below_0.05':holm_below['all_50']}
 def main()->None:
     subprocess.run([sys.executable,'-I','-B',str(HERE/'rebuild.py')],check=True)
     names=['question_judgments_v4-revised.csv','gold_pages_v4-revised.csv','gold_evidence_v4-revised.csv','exp07-judgments-revised.json']
